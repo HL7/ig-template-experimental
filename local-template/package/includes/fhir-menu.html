@@ -71,7 +71,13 @@ nav ul.nav-list {
   border-right: none !important;
   border-top: none !important;
   border-bottom: none !important;
-  outline: none !important;
+}
+
+/* Keyboard focus stays visible in the menu (WCAG 2.4.7) */
+.side-bar a:focus-visible,
+.side-bar button:focus-visible {
+  outline: 2px solid var(--btn-text-color) !important;
+  outline-offset: -2px;
 }
 
 .side-bar .nav-list-link,
