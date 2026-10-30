@@ -305,6 +305,16 @@ html body {
   }
 }
 
+// Search state for screen readers (just-the-docs.js): not shown on screen
+.search-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 // Search colours from the palette in project.css
 .search-result:hover,
 .search-result.active {

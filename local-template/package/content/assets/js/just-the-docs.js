@@ -110,6 +110,7 @@ function initSearch() {
       searchBox.setAttribute('aria-busy', on ? 'true' : 'false');
     }
     if (searchField) searchField.setAttribute('placeholder', message || placeholder);
+    announceSearch(message);
   }
   showLoading(true, 'Loading search index…');
 
@@ -174,6 +175,12 @@ function initSearch() {
   document.head.appendChild(script);
 }
 
+// Search state for screen readers (the live region in search_header.html)
+function announceSearch(message) {
+  var status = document.getElementById('search-status');
+  if (status) status.textContent = message || '';
+}
+
 function searchLoaded(index, docs) {
   var index = index;
   var docs = docs;
@@ -221,6 +228,7 @@ function searchLoaded(index, docs) {
     currentInput = input;
     searchResults.innerHTML = '';
     if (input === '') {
+      announceSearch('');
       return;
     }
 
@@ -252,8 +260,10 @@ function searchLoaded(index, docs) {
       noResultsDiv.classList.add('search-no-result');
       noResultsDiv.innerText = 'No results found';
       searchResults.appendChild(noResultsDiv);
+      announceSearch('No results found');
 
     } else {
+      announceSearch(results.length == 1 ? '1 result' : results.length + ' results');
       var resultsList = document.createElement('ul');
       resultsList.classList.add('search-results-list');
       searchResults.appendChild(resultsList);
