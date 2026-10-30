@@ -167,6 +167,36 @@ code, pre {
   background-color: var(--code-bg-color-dark, #313244) !important;
 }
 
+// Text colours from bootstrap-fhir.css and fhir.css that are too dark on the
+// dark backgrounds (WCAG 1.4.3): inline code, the green of the tree tables
+code,
+.xhtPieceDarkGreen {
+  color: #a6e3a1 !important;
+}
+
+// base2 "New Content" / "Modified Content" boxes
+.new-content {
+  color: #a6e3a1 !important;
+  background-color: #1f3326 !important;
+  border-color: #2f4d39 !important;
+}
+
+.modified-content {
+  color: #f9e2af !important;
+  background-color: var(--publish-box-bg-color) !important;
+  border-color: #5c5030 !important;
+}
+
+// Column filter buttons and "entries per page" / search fields of the
+// artifacts table (base2 artifacts-table.css, DataTables)
+.dt-filter-trigger,
+.dt-container select.dt-input,
+.dt-container input.dt-input {
+  color: var(--body-text-color-dark) !important;
+  background-color: var(--table-header-bg-dark) !important;
+  border-color: var(--table-border-color-dark) !important;
+}
+
 // Menu styles - using CSS variables from project.css
 // Configure these in :root { } in project.css:
 //   --navbar-bg-color-dark, --btn-text-color-dark, --btn-hover-color-dark, etc.

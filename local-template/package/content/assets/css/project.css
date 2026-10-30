@@ -39,7 +39,7 @@ widget in sidebar vs in column = uiterlijk op basis van locale class via functio
 
 /* Heading numbers - copy-pasteable section numbers */
 .heading-number {
-  color: silver;
+  color: var(--muted-text-color);
   margin-right: 0.3em;
 }
 
@@ -66,8 +66,8 @@ var(--publish-box-border); */
   --btn-gradient-end-color: #357ebd; /* 10. Menu item gradient end  color */
   --btn-gradient-start-color-alpha: #ff428bca; /* 11. Menu item gradient start color (with alpha) */
   --btn-gradient-end-color-alpha: #ff357ebd; /* 12. Menu item gradient end color (with alpha) */
-  --link-color: #428bca; /* 13. Hyperlink text color */
-  --link-hover-color: #2a6496; /* 14. Hyperlink text hover color */
+  --link-color: #2563a6; /* 13. Hyperlink text color (at least 4.5:1 on the page, rail and box backgrounds) */
+  --link-hover-color: #1f4f7a; /* 14. Hyperlink text hover color */
 
   --publish-box-bg-color: #fff2a8; /* 15. Publish box background color */
   --publish-box-border: 1px solid #800000; /* 16.  Publish box border definition */
@@ -1050,12 +1050,12 @@ pre[class*="language-"] {
   border: 1px solid #cccccc;
   background: #f6f6f6;
   font-weight: bold;
-  color: #1c94c4;
+  color: var(--link-color);
 }
 .ui-state-default a,
 .ui-state-default a:link,
 .ui-state-default a:visited {
-  color: #1c94c4;
+  color: var(--link-color);
 }
 .ui-state-hover,
 .ui-widget-content .ui-state-hover,
@@ -1065,13 +1065,13 @@ pre[class*="language-"] {
 .ui-widget-header .ui-state-focus {
   border: 1px solid #fbcb09;
   background: #fdf5ce;
-  color: #c77405;
+  color: var(--link-hover-color);
 }
 .ui-state-hover a,
 .ui-state-hover a:hover,
 .ui-state-focus a,
 .ui-state-focus a:hover {
-  color: #c77405;
+  color: var(--link-hover-color);
 }
 .ui-state-active,
 .ui-widget-content .ui-state-active,
@@ -1079,12 +1079,12 @@ pre[class*="language-"] {
   border: 1px solid #fbd850;
   background: #ffffff;
   font-weight: bold;
-  color: #eb8f00;
+  color: var(--navbar-bg-color);
 }
 .ui-state-active a,
 .ui-state-active a:link,
 .ui-state-active a:visited {
-  color: #eb8f00;
+  color: var(--navbar-bg-color);
 }
 
 /* Typography: one font family (palette 43-46) instead of fhir.css's Verdana
