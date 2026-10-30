@@ -305,6 +305,14 @@ html body {
   }
 }
 
+// No spinning for users who ask for reduced motion: the ring stays as a
+// static "busy" mark
+@media (prefers-reduced-motion: reduce) {
+  .search-loading .search-input-wrap::after {
+    animation: none;
+  }
+}
+
 // Search state for screen readers (just-the-docs.js): not shown on screen
 .search-status {
   position: absolute;
