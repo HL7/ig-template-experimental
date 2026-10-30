@@ -176,12 +176,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const expander = document.createElement('button');
     expander.className = 'nav-list-expander btn-reset';
     expander.setAttribute('aria-label', 'Toggle ' + label);
-    expander.setAttribute('aria-pressed', 'false');
+    expander.setAttribute('aria-expanded', 'false');
     expander.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>';
     expander.addEventListener('click', function(e) {
       e.stopPropagation();
-      const isPressed = this.getAttribute('aria-pressed') === 'true';
-      this.setAttribute('aria-pressed', !isPressed);
+      const isOpen = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !isOpen);
       listItem.classList.toggle('active');
     });
     return expander;
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', function() {
         listItem.appendChild(subList);
         if (subActive || current) {
           listItem.classList.add('active');
-          expander.setAttribute('aria-pressed', 'true');
+          expander.setAttribute('aria-expanded', 'true');
           hasActive = true;
         }
       } else {
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
       // If one of the children is active, expand the parent
       if (hasActiveChild) {
         newItem.classList.add('active');
-        expander.setAttribute('aria-pressed', 'true');
+        expander.setAttribute('aria-expanded', 'true');
       }
     } else {
       // Simple item without children
