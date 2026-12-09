@@ -1,16 +1,14 @@
 {%- comment -%}
   Include as: {%- include head.html -%}
-  Depends on: site.ga_tracking, site.ga_tracking_anonymize_ip,
-    site.search_enabled, site.static_files, site.favicon_ico.
-  Results in: HTML for the head element.
+  Depends on: site.search_enabled, site.static_files, site.favicon_ico.
+  Results in: HTML for the head element. The content security policy comes
+  first (AUTHOR-RULES.md rule 18), and every script has a src (rule 15).
   Includes:
     theme-switch.html, favicon.html, head_custom.html.
-  Overwrites:
-    ga_tracking_ids, ga_property, file, favicon.
   Should not be cached, because included files depend on page.
 {%- endcomment -%}
 
-<head>
+<head>{% comment %}The content security policy, first in the page (on the ci-build: site.data.fhir.csp; AUTHOR-RULES.md rule 18){% endcomment %}{% if site.data.fhir.csp %}<meta http-equiv="Content-Security-Policy" content="{{site.data.fhir.csp | escape}}"/>{% endif %}
   <meta charset="UTF-8"/>
   <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
 
@@ -21,20 +19,6 @@
   {% include theme-switch.html %}
 
   <link rel="stylesheet" href="assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet"/>
-
-  {% if site.ga_tracking != nil %}
-    {% assign ga_tracking_ids = site.ga_tracking | split: "," %}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_tracking_ids.first }}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      {% for ga_property in ga_tracking_ids %}
-        gtag('config', '{{ ga_property }}'{% unless site.ga_tracking_anonymize_ip == nil %}, { 'anonymize_ip': true }{% endunless %});
-      {% endfor %}
-    </script>
-  {% endif %}
 
   {% if site.search_enabled != false %}
     <script src="assets/js/lunr.min.js"></script>

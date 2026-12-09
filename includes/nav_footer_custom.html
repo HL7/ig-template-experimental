@@ -1,5 +1,5 @@
 {%- comment -%}
-  Bottom of the menu: colour theme switch (logic in theme-switch.html).
+  Bottom of the menu: colour theme switch (logic in assets/js/theme-switch.js).
 {%- endcomment -%}
 <footer class="site-footer theme-footer">
   <div class="theme-switch" role="group" aria-label="Colour theme">
@@ -13,22 +13,4 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>
     </button>
   </div>
-  <script>
-  (function() {
-    var options = document.querySelectorAll('.theme-switch-option');
-    function mark() {
-      var mode = window.igTheme ? window.igTheme.get() : 'auto';
-      Array.prototype.forEach.call(options, function(option) {
-        option.setAttribute('aria-pressed', option.getAttribute('data-theme-mode') === mode ? 'true' : 'false');
-      });
-    }
-    Array.prototype.forEach.call(options, function(option) {
-      option.addEventListener('click', function() {
-        if (window.igTheme) window.igTheme.set(option.getAttribute('data-theme-mode'));
-        mark();
-      });
-    });
-    mark();
-  })();
-  </script>
 </footer>

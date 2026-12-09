@@ -2,42 +2,7 @@
 {%- assign pageLabel = site.data.pages[localPage].label | default: "" -%}
 <!--ReleaseHeader--><p id="publish-box">Publish Box goes here</p><!--EndReleaseHeader-->
 <h2><span class="heading-number">{{ pageLabel }}</span> {{site.data.pages[localPage].titlelang[include.lang] | escape_once}}</h2>
-<script>
-(function() {
-  var pageLabel = "{{ pageLabel }}";
-  if (!pageLabel) return;
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var counters = [0, 0, 0, 0]; // h3, h4, h5, h6
-    var main = document.getElementById('main-content');
-    if (!main) return;
-
-    var headings = main.querySelectorAll('h3, h4, h5, h6');
-    headings.forEach(function(h) {
-      var level = parseInt(h.tagName.charAt(1)) - 3; // 0 for h3, 1 for h4, etc.
-
-      // Increment current level counter
-      counters[level]++;
-      // Reset all deeper level counters
-      for (var i = level + 1; i < counters.length; i++) {
-        counters[i] = 0;
-      }
-
-      // Build the number string
-      var num = pageLabel;
-      for (var i = 0; i <= level; i++) {
-        num += "." + counters[i];
-      }
-
-      // Prepend the number to the heading
-      var span = document.createElement('span');
-      span.className = 'heading-number';
-      span.textContent = num + ' ';
-      h.insertBefore(span, h.firstChild);
-    });
-  });
-})();
-</script>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/heading-numbers.js" data-page-label="{{ pageLabel | escape }}"> </script>
 {% assign path = page.path | split: '.html' %}
 
 {% capture toc-content %} <!-- white space is critical inside of capture -->
