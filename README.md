@@ -14,7 +14,7 @@ template = fhir.experimental.template#current
 ```
 
 To try local changes to the template, run `_installDev.bat` (Windows) or `./_installDev.sh`.
-They copy `package/` into the local FHIR package cache as `fhir.experimental.template#dev`; then use:
+They copy the template into the local FHIR package cache as `fhir.experimental.template#dev`; then use:
 
 ```ini
 template = fhir.experimental.template#dev
@@ -27,12 +27,27 @@ The first build asks you to trust the template, because it contains `.js` files
 (browser scripts for the published pages). Run the IG Publisher once with
 `-trust-template fhir.experimental.template`; the choice is recorded in `~/.fhir/fhir-settings.json`.
 
+## Build a test IG in Docker
+
+If Jekyll doesn't run on your computer (for example when Windows blocks Ruby's native libraries),
+build the test IG in the `hl7fhir/ig-publisher-base` image, which has Java, Ruby, Jekyll, Node and SUSHI.
+In the container:
+
+1. run this repository's `_installDev.sh`, so the template is installed as `#dev`
+2. copy the IG into the container and build it there (`java -jar publisher.jar -ig .`), then copy `output/` back;
+   building directly on a folder mounted from Windows is very slow, because of the IG Publisher's file checks
+3. keep `~/.fhir` in a Docker volume, so the IG Publisher and the packages are downloaded only once;
+   its `fhir-settings.json` needs `"trustedTemplates" : ["fhir.experimental.template"]`
+
 ## Repository layout
+
+The layout follows [ig-template-base2](https://github.com/HL7/ig-template-base2) and other template repositories:
 
 | Path | Content |
 |---|---|
-| `package/` | The template package (`package.json`, `config/`, `content/`, `includes/`, `layouts/`) |
-| `_installDev.bat`, `_installDev.sh` | Install `package/` in the local package cache as `#dev` |
+| `package/package.json` | The package id, version, description and base template |
+| `config/`, `content/`, `includes/`, `layouts/` | The Jekyll configuration, assets, page includes and layouts; they replace or add to those of `fhir2.base.template` |
+| `_installDev.bat`, `_installDev.sh` | Install the template in the local package cache as `#dev` |
 | `STYLING-GUIDE.md` | How the styles are organised and how to change them |
 
 The repository holds only the template; test it with any IG that uses `fhir.experimental.template#dev`.
