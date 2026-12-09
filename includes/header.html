@@ -1,0 +1,10 @@
+<div id="main-header" class="main-header">
+  {% include header_custom.html lang=include.lang %}
+  {%- comment -%}Language selector above search, in a column as wide as the Contents column{%- endcomment -%}
+  <div class="header-tools">
+    {% include fragment-language.html lang=include.lang %}
+    {% if site.search_enabled != false %}
+      {% include search_header.html %}
+    {% endif %}
+  </div>
+</div>

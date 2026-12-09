@@ -1,0 +1,14 @@
+// The dark theme: compiled to content/assets/css/just-the-docs-dark.css by _buildCss.bat / _buildCss.sh.
+// The light colour scheme first, then the dark one over it (theme-switch.js switches between the two stylesheets).
+@import "./support/support";
+@import "./custom/setup";
+@import "./color_schemes/light";
+@import "./color_schemes/dark";
+@import "./modules";
+
+// From just-the-docs' callouts stylesheet (the callouts themselves need a Jekyll configuration, which isn't read)
+div.opaque {
+  background-color: $body-background-color;
+}
+
+@import "./custom/custom";

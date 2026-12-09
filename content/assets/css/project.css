@@ -1,0 +1,1116 @@
+/*
+
+    Specific layout and styling, project based
+
+
+*/
+/*
+Flexslider vs LayerSlider vs SliderRevolution
+Font-scaling
+Transition
+Isotope Masonry less
+popover alties => wireframe analyse hiervoor
+breadcrumb vs history what is a breadcrumb hiearchy or history?
+gray-color thingy
+
+widget-row vs thumbs vs joyo-thumbs
+shortcode for
+- Fontawesome
+- Accordion
+- Notifications
+- span-fluid in content bv span3
+font-awesome OWN export
+joyo-widget and all other style
+widget in sidebar vs in column = uiterlijk op basis van locale class via functions of template
+  een sidebar uiterlijk moet ook midden in de pagina kunnen.
+*/
+/*
+
+- SCAFFOLDING							Groundwork for the site. Background colors are set in less or overruled here
+- SCAFFOLDING OBJECTS					Objects reoccurring on every page
+- COMPONENTS							Everything what can be moved around
+- BACK TO TOP							Anchor animating to top of the page
+- EXCEPTIONS FOR SPECIFIC SITUATIONS	Some pages are not like the others
+- D-I-D AREA							Do-It-Dirty
+
+*/
+/* SCAFFOLDING STYLING
+----------------------------------------------------------------------------------------*/
+
+/* Heading numbers - copy-pasteable section numbers */
+.heading-number {
+  color: var(--muted-text-color);
+  margin-right: 0.3em;
+}
+
+/* Colors
+
+Usage:
+var(--publish-box-border); */
+
+:root {
+
+  --ig-status-text-color: #27415a; /* 1. IG Title and status text color */
+  --navbar-bg-color: #27415a; /* 2. Header container color */
+  --footer-bg-color: #27415a; /* 3. Footer background color*/
+  --footer-container-bg-color: #27415a; /* 4. Footer container color */
+  --stripe-bg-color: #27415a; /* 5. Header strip color */
+
+  --btn-hover-color: #3c5677;  /* 6. Menu button hover color */
+  --btn-active-color: #40679a; /* 7. Menu button active color */
+  --btn-text-color: #e6e6e6; /* 8. Menu button text color */
+  --btn-expander-color: #e6e6e6; /* 8b. Menu expander arrow color */
+  --btn-expander-bg-color: #3c5677; /* 8c. Menu expander background color */
+  --btn-expander-hover-bg-color: #357ebd; /* 8d. Menu expander hover background color */
+  --btn-gradient-start-color: #428bca; /* 9. Menu item gradient start color */
+  --btn-gradient-end-color: #357ebd; /* 10. Menu item gradient end  color */
+  --btn-gradient-start-color-alpha: #ff428bca; /* 11. Menu item gradient start color (with alpha) */
+  --btn-gradient-end-color-alpha: #ff357ebd; /* 12. Menu item gradient end color (with alpha) */
+  --link-color: #2563a6; /* 13. Hyperlink text color (at least 4.5:1 on the page, rail and box backgrounds) */
+  --link-hover-color: #1f4f7a; /* 14. Hyperlink text hover color */
+
+  --publish-box-bg-color: #fff2a8; /* 15. Publish box background color */
+  --publish-box-border: 1px solid #800000; /* 16.  Publish box border definition */
+
+  --toc-box-bg-color: #f8fafc; /* 17.  TOC box background color */
+  --toc-box-border: 1px solid #d5dde7; /* 18. TOC box border definition */
+  --toc-box-border-left: 3px solid #428bca; /* 18b. TOC box left border accent */
+  --toc-box-title-color: #4a5a6a; /* 18c. TOC box title color */
+  --toc-width: 16rem; /* 18d. TOC column width (wide screens) */
+
+  --stu-note-background-color: #fff8e5; /* 19. (STU) Note box background color */
+  --stu-note-border-left-color: #e8a33d; /* 20. (STU) Note box border color */
+
+  --ig-header-color: #f4f6f9; /* 21. Header color (sides) */
+  --ig-header-container-color: #ffffff; /* 22. Header container color (center) */
+  --footer-nav-bg-color: #f4f6f9; /* 23. Footer navigation background color*/
+
+  --footer-text-color: #ffffff; /* 24. Footer highlight font color */
+  --footer-hyperlink-text-color: #a9cdf0; /* 25. Footer hyperlinks font color */
+  --footer-highlight-text-color: #c9d6e3; /* 26. Footer highlight font color */
+
+  --breadcrumb-bg-color: #f4f6f9; /* 27. Breadcrumb background color */
+  --breadcrumb-text-color: #4a5a6a; /* 28. Breadcrumb text color */
+  --breadcrumb-separator-color: #8a97a6; /* 28b. Breadcrumb separator color */
+
+  --dragon-background-color: #fffbf7; /* 29. Dragon background color */
+  --dragon-text-color: #101020; /* 30. Dragon font color */
+
+  /* Layout widths */
+  --nav-width: 15.5rem; /* 31. Sidebar navigation width */
+  --content-width: 100rem; /* 32. Main content max width */
+  --site-title-hover-bg: rgba(255, 255, 255, 0.1); /* 33. Site title hover background */
+  --search-highlight-bg-color: #e8f0f8; /* 42. Search result highlight background */
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* 43. Text font */
+  --font-family-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* 44. Code font */
+  --font-size-base: 15px; /* 45. Body text size */
+  --font-size-small: 13px; /* 46. Table, breadcrumb and footer text size */
+  --muted-text-color: #5c6b7a; /* 47. Secondary text (labels) */
+  --rail-bg-color: #fafbfc; /* 48. Side rail beside the text (search, language, Contents, outer margin) */
+  --rail-border-color: #edf0f3; /* 48b. Side rail edge */
+  --page-bg-color: #ffffff; /* 49. Page (text) background */
+
+  /* ============================================
+     DARK THEME COLORS
+     Used when the reader picks Dark (switch at the bottom of the menu) or
+     Auto with a dark system setting; default in includes/theme-config.html
+     ============================================ */
+  --navbar-bg-color-dark: #1a1a2e; /* D2. Sidebar background color (dark) */
+  --btn-hover-color-dark: #16213e;  /* D6. Menu button hover color (dark) */
+  --btn-active-color-dark: #0f3460; /* D7. Menu button active color (dark) */
+  --btn-text-color-dark: #e6e6e6; /* D8. Menu button text color (dark) */
+  --btn-expander-color-dark: #e6e6e6; /* D8b. Menu expander arrow color (dark) */
+  --btn-expander-hover-bg-color-dark: #16213e; /* D8d. Menu expander hover bg (dark) */
+  --btn-gradient-start-color-dark: #0f3460; /* D9. Menu gradient start (dark) */
+  --btn-gradient-end-color-dark: #16213e; /* D10. Menu gradient end (dark) */
+  --site-title-hover-bg-dark: rgba(255, 255, 255, 0.15); /* D33. Site title hover bg (dark) */
+
+  --toc-box-bg-color-dark: #1a1a2e; /* D17. TOC box background (dark) */
+  --toc-box-border-dark: 1px solid #0f3460; /* D18. TOC box border (dark) */
+  --toc-box-border-left-dark: 3px solid #89b4fa; /* D18b. TOC box left border (dark) */
+  --toc-box-title-color-dark: #aaa; /* D18c. TOC box title color (dark) */
+
+  /* Dark theme page colors */
+  --body-bg-color-dark: #1e1e2e; /* D34. Page background (dark) */
+  --body-text-color-dark: #cdd6f4; /* D35. Page text color (dark) */
+  --link-color-dark: #89b4fa; /* D36. Link color (dark) */
+  --link-hover-color-dark: #b4befe; /* D37. Link hover color (dark) */
+  --table-bg-color-dark: #1e1e2e; /* D38. Table background (dark) */
+  --table-header-bg-dark: #313244; /* D39. Table header background (dark) */
+  --table-border-color-dark: #45475a; /* D40. Table border color (dark) */
+  --code-bg-color-dark: #313244; /* D41. Code background (dark) */
+  --search-highlight-bg-color-dark: #313244; /* D42. Search result highlight background (dark) */
+
+  /* Dark versions of the light palette entries above (the dark stylesheet,
+     _sass/color_schemes/dark.scss, maps each light entry to its D entry) */
+  --ig-status-text-color-dark: #c9d6e3; /* D1. IG Title and status text color (dark) */
+  --footer-bg-color-dark: #181825; /* D3. Footer background color (dark) */
+  --footer-container-bg-color-dark: #181825; /* D4. Footer container color (dark) */
+  --publish-box-bg-color-dark: #3a3420; /* D15. Publish box background color (dark) */
+  --publish-box-border-dark: 1px solid #b05050; /* D16. Publish box border (dark) */
+  --stu-note-background-color-dark: #3a3222; /* D19. (STU) Note box background color (dark) */
+  --stu-note-border-left-color-dark: #e8a33d; /* D20. (STU) Note box border color (dark) */
+  --ig-header-color-dark: #1e1e2e; /* D21. Header color (sides) (dark) */
+  --ig-header-container-color-dark: #1e1e2e; /* D22. Header container color (dark) */
+  --footer-nav-bg-color-dark: #262637; /* D23. Footer navigation background color (dark) */
+  --footer-text-color-dark: #cdd6f4; /* D24. Footer font color (dark) */
+  --footer-hyperlink-text-color-dark: #89b4fa; /* D25. Footer hyperlinks font color (dark) */
+  --footer-highlight-text-color-dark: #bac2de; /* D26. Footer highlight font color (dark) */
+  --breadcrumb-bg-color-dark: #262637; /* D27. Breadcrumb background color (dark) */
+  --breadcrumb-text-color-dark: #bac2de; /* D28. Breadcrumb text color (dark) */
+  --breadcrumb-separator-color-dark: #7f849c; /* D28b. Breadcrumb separator color (dark) */
+  --dragon-background-color-dark: #2e2a24; /* D29. Dragon background color (dark) */
+  --dragon-text-color-dark: #e6dccf; /* D30. Dragon font color (dark) */
+  --muted-text-color-dark: #9399b2; /* D47. Secondary text (labels) (dark) */
+  --rail-bg-color-dark: #181825; /* D48. Side rail beside the text (dark) */
+  --rail-border-color-dark: #313244; /* D48b. Side rail edge (dark) */
+
+}
+
+
+
+html {
+  background-color: #ffffff;
+}
+body {
+  background-color: #ffffff;
+  position: relative;
+  padding-top: 0;
+}
+.segment {
+  position: relative;
+}
+.segment > .container {
+  background-color: #ffffff;
+  position: relative;
+}
+/* Content wrapper - sits beside sidebar once it is pinned (jtd md breakpoint, see _sass/custom/setup.scss);
+   below that the sidebar collapses into the top bar and needs no space */
+@media (min-width: 55.5rem) {
+  .side-bar ~ .content-wrapper {
+    margin-left: var(--nav-width, 16.5rem);
+  }
+}
+
+.content-wrapper .main {
+  margin-left: 0;
+}
+
+#segment-header {
+  background-color: var(--ig-header-color);
+}
+#segment-header > .container {
+  background-color: var(--ig-header-container-color);
+}
+/* Footer styling - positioned inside main-content-wrap */
+#segment-footer {
+  background-color: var(--footer-bg-color);
+  /* Extend to edges of main-content-wrap padding */
+  margin-left: -1rem;
+  margin-right: -1rem;
+  margin-bottom: -1rem;
+  margin-top: 2rem;
+  padding: 0;
+  /* Ensure footer spans full width */
+  width: calc(100% + 2rem);
+  /* Ensure it's a block element */
+  display: block;
+  clear: both;
+}
+
+@media (min-width: 55.5rem) {
+  #segment-footer {
+    margin-left: -2rem;
+    margin-right: -2rem;
+    margin-bottom: -2rem;
+    width: calc(100% + 4rem);
+  }
+}
+
+#segment-footer > .container {
+  background-color: var(--footer-container-bg-color);
+  color: var(--footer-text-color);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+#segment-footer .page-nav {
+  background-color: var(--breadcrumb-bg-color);
+  padding: 8px 1rem;
+}
+
+#segment-footer .page-nav table {
+  margin-bottom: 0;
+  background-color: transparent;
+}
+
+#segment-footer .page-nav table td {
+  background-color: transparent;
+}
+
+#segment-footer .page-nav tbody tr:last-of-type td {
+  padding-bottom: 0;
+}
+
+@media (min-width: 55.5rem) {
+  #segment-footer .page-nav {
+    padding: 8px 2rem;
+  }
+}
+
+#segment-footer > .container .inner-wrapper {
+  padding: 10px 1rem;
+}
+
+@media (min-width: 55.5rem) {
+  #segment-footer > .container .inner-wrapper {
+    padding: 10px 2rem;
+  }
+}
+
+#segment-footer > .container .inner-wrapper > p {
+  padding-bottom: 0px;
+  margin-bottom: 0px;
+  color: var(--footer-text-color);
+}
+
+.navbar-inverse {
+  background-color: var(--navbar-bg-color);
+}
+.navbar-inverse .navbar-nav > li > a:hover {
+  background-color: var(--btn-hover-color);
+}
+#segment-post-footer {
+  background-color: #f5f5f5;
+}
+#segment-post-footer > .container {
+  background-color: #e6e6e6;
+  min-height: 90px;
+}
+/*
+@media (max-width: 767px) {
+	body {
+		//padding-left: 0;
+		//padding-right: 0;
+		.segment > .container {
+			//padding-left: 10px;
+			//padding-right: 10px;
+		}
+	}
+	.segment {
+		margin-left: -20px;
+		margin-right: -20px;
+		&#segment-content {
+			margin-left: 0;
+			margin-right: 0;
+		}
+	}
+}
+*/
+#sidebar > .inner-wrapper {
+  margin-top: 14px;
+  margin-bottom: 20px;
+}
+#content > .inner-wrapper,
+.container > .row > .inner-wrapper {
+  margin-top: 4px;
+  margin-bottom: 20px;
+}
+/* SCAFFOlDING OBJECTS
+----------------------------------------------------------------------------------------*/
+#logo {
+  float: left;
+  margin-top: 6px;
+  margin-left: 20px;
+  margin-bottom: 4px;
+  display: block;
+}
+#logo img {
+  max-width: 100%;
+}
+
+#fcp-nav {
+  line-height: 50px;
+  float: right;
+}
+
+#fcp-nav a {
+  color: inherit;
+}
+
+#project-nav {
+  line-height: 50px;
+  float: left;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  color: #808080;
+}
+#project-logo {
+  float: left;
+  margin-left: 3px;
+}
+
+#family-nav {
+    line-height: 50px;
+    float: right;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    color: #808080;
+}
+
+#family-logo {
+  float: right;
+  margin-left: 6px;
+}
+
+#ig-status {
+  line-height: 20px;
+  margin-top: 17px;
+  color: var(--ig-status-text-color);
+  text-align: center;
+  height: 50px;
+}
+
+#stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+  background: var(--stripe-bg-color);
+}
+#notes a {
+  color: #555555;
+}
+#publish-box {
+  background-color: var(--publish-box-bg-color);
+  border: var(--publish-box-border);
+  padding: 5px;
+}
+
+.dragon {
+  border: 1px solid maroon;
+  padding: 10px;
+  background-color: var(--dragon-background-color);
+  min-height: 160px;
+  color: var(--dragon-text-color);
+}
+
+.dragon::before {
+  content: "";
+  background-image: url('../images/dragon.png');
+  background-size: 150px 150px;
+  display: inline-block;
+  float:left;
+  margin-right: 10px;
+  width: 150px;
+  height: 150px;
+}
+
+.note-to-balloters, .stu-note {
+    margin: 5px;
+    padding: 10px;
+    border-left-style: solid;
+    background-color: var(--stu-note-background-color);
+    border-left-color: var(--stu-note-border-left-color);
+}
+
+.stu-note::before {
+  white-space: pre;
+  content: "Note\A ";
+  background-color: yellow;
+  color: red;
+  font-weight: bold;
+}
+
+.note-to-balloters::before {
+  white-space: pre;
+  content: "Note to Balloters\A ";
+  background-color: yellow;
+  color: red;
+  font-weight: bold;
+}
+
+blockquote.stu-note {
+	margin: 5px;
+	padding:10px;
+    background-color: var(--stu-note-background-color);
+    border-left-color: var(--stu-note-border-left-color);
+}
+
+
+/* GENERIC OBJECTS
+----------------------------------------------------------------------------------------*/
+.navbar {
+  clear: both;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-left-radius: 0;
+  border-color: #ffffff;
+  border-width: 0px;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin-bottom: 0;
+/*  background-color: var(--navbar-bg-color); */
+
+}
+.navbar > div > div > ul > li {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.navbar .nav > li > a {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.navbar .nav > li > a {
+  padding: 10px 12px;
+  text-shadow: none;
+}
+.navbar .nav > li > a,
+.navbar .nav > .active > a,
+.navbar .nav > .active > a:hover,
+.navbar .nav > .active > a:focus {
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+.dropdown-menu {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-left-radius: 0;
+}
+.dropdown-menu li > a {
+  padding: 6px 20px;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.dropdown-submenu:hover > a,
+.dropdown-submenu:focus > a {
+  text-decoration: none;
+  color: #ffffff;
+  background-color: var(--btn-hover-color);
+  background-image: -webkit-gradient(linear, left 0%, left 100%, from(var(--btn-gradient-start-color)), to(var(--btn-gradient-end-color)));
+  background-image: -webkit-linear-gradient(top, var(--btn-gradient-start-color), 0%, var(--btn-gradient-end-color), 100%);
+  background-image: -moz-linear-gradient(top, var(--btn-gradient-start-color) 0%, var(--btn-gradient-end-color) 100%);
+  background-image: linear-gradient(to bottom, var(--btn-gradient-start-color) 0%, var(--btn-gradient-end-color) 100%);
+  background-repeat: repeat-x;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=var(--btn-gradient-start-color-alpha), endColorstr=var(--btn-gradient-end-color-alpha), GradientType=0);
+}
+.dropdown-menu > .active > a,
+.dropdown-menu > .active > a:hover,
+.dropdown-menu > .active > a:focus {
+  color: #ffffff;
+  text-decoration: none;
+  outline: 0;
+  background-color: var(--btn-active-color);
+  background-image: -webkit-gradient(linear, left 0%, left 100%, from(var(--btn-gradient-start-color)), to(var(--btn-gradient-end-color)));
+  background-image: -webkit-linear-gradient(top, var(--btn-gradient-start-color), 0%, var(--btn-gradient-end-color), 100%);
+  background-image: -moz-linear-gradient(top, var(--btn-gradient-start-color) 0%, var(--btn-gradient-end-color) 100%);
+  background-image: linear-gradient(to bottom, var(--btn-gradient-start-color) 0%, var(--btn-gradient-end-color) 100%);
+  background-repeat: repeat-x;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=var(--btn-gradient-start-color-alpha), endColorstr=var(--btn-gradient-end-color-alpha), GradientType=0);
+}
+.nav-tabs {
+  margin-bottom: 20px;
+}
+.nav-tabs a {
+  color: #555555;
+}
+
+.nav-tabs li a:hover,
+.nav-tabs li a:focus {
+  border-bottom-color: #955159;
+}
+.nav-tabs {
+  border-bottom-color: #955159;
+}
+
+.nav-tabs > .active > a,
+.nav-tabs > .active > a:hover,
+.nav-tabs > .active > a:focus {
+  color: var(--btn-active-color);
+  border-color: #955159 #955159 transparent;
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:hover,
+.nav-tabs > li.active > a:focus {
+  color: var(--btn-active-color);
+  background-color: #ffffff;
+  border: 1px solid #955159;
+  border-bottom-color: transparent;
+  cursor: default;
+}
+
+.navbar-inverse .navbar-nav > .open > a,
+.navbar-inverse .navbar-nav > .open > a:hover,
+.navbar-inverse .navbar-nav > .open > a:focus {
+  background-color: var(--btn-active-color);
+  color: #ffffff;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+  color:  var(--btn-text-color);
+}
+
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar-inverse .navbar-nav > li > a:focus {
+  color: #ffffff;
+  background-color: var(--btn-hover-color);
+}
+
+/*
+@media (max-width: 979px) {
+    // make tabs act like nav-stacked
+    // (mostly) copied from bootstrap/navs.less
+    .nav-tabs > li {
+        float: none;
+    }
+    .nav-tabs > li > a {
+        margin-right: 0; // no need for the gap between nav items
+    }
+    .nav-tabs {
+        border-bottom: 0;
+    }
+    .nav-tabs > li > a {
+        border: 1px solid #ddd;
+        .border-top-radius(0);
+        .border-right-radius(0);
+        .border-bottom-radius(0);
+        .border-left-radius(0);
+    }
+    .nav-tabs > .active > a,
+    .nav-tabs > .active > a:hover {
+        border: 1px solid #ddd;
+    }
+    .nav-tabs > li:first-child > a {
+        .border-top-radius(4px);
+    }
+    .nav-tabs > li:last-child > a {
+        .border-bottom-radius(4px);
+    }
+    .nav-tabs > li > a:hover,
+    .nav-tabs > li > a:focus {
+        border-color: #ddd;
+        z-index: 2;
+    }
+}
+*/
+
+
+a {
+  color:  var(--link-color);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+.btn-link:hover,
+.btn-link:focus {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+  background-color: transparent;
+}
+
+
+.nav-list > li > a {
+  padding: 3px 15px;
+}
+#segment-breadcrumb {
+  margin-bottom: 10px;
+}
+/* Span the content width (Bootstrap's .container has a fixed width) */
+#segment-breadcrumb > .container {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+#segment-breadcrumb .breadcrumb-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--breadcrumb-bg-color);
+  padding: 8px 15px;
+}
+#segment-breadcrumb .breadcrumb {
+  margin: 0;
+  padding: 0;
+  background-color: transparent; /* Bootstrap gives it its own grey box */
+  list-style: none !important;
+  display: inline;
+}
+#segment-breadcrumb .breadcrumb a {
+  color: var(--breadcrumb-text-color);
+}
+#segment-breadcrumb .breadcrumb > li {
+  display: inline;
+  list-style: none !important;
+  margin: 0 15px 0 0;
+}
+#segment-breadcrumb .breadcrumb > li::before {
+  content: none !important;
+}
+#segment-breadcrumb .breadcrumb > li + li::before {
+  content: ">" !important;
+  color: var(--breadcrumb-separator-color, #999);
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+}
+#segment-breadcrumb .breadcrumb > li b {
+  font-weight: normal;
+}
+#segment-breadcrumb .breadcrumb-nav {
+  white-space: nowrap;
+}
+#segment-breadcrumb .breadcrumb-nav a {
+  color: var(--breadcrumb-text-color);
+}
+.nav-listing {
+  overflow: hidden;
+}
+.nav-listing > li {
+  float: left;
+  width: 25%;
+}
+.nav-listing > li > a {
+  padding: 2px 6px;
+}
+.sectioncount {
+  x-float: right;
+  x-color: #555555;
+  x-font-size: 12px;
+}
+.sectioncount a {
+  color: inherit;
+}
+h1.underlined,
+h2.underlined,
+h3.underlined,
+h4.underlined,
+h5.underlined,
+h6.underlined {
+  border-bottom: 1px solid #dddddd;
+  padding-bottom: 0.2em;
+}
+p > img {
+  float: left;
+  margin-top: 0;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  margin-left: 0;
+}
+.table td {
+  padding: 6px;
+  line-height: 18px;
+}
+.table th h1,
+.table th h2,
+.table th h3,
+.table th h4,
+.table th h5,
+.table th h6 {
+  margin-bottom: 0;
+}
+.table th.inverted {
+  background-color: #555555;
+  color: #ffffff;
+  border: none!important;
+}
+.table th.inverted h1,
+.table th.inverted h2,
+.table th.inverted h3,
+.table th.inverted h4,
+.table th.inverted h5,
+.table th.inverted h6 {
+  color: inherit;
+}
+
+/* Artifact summary table (colsi) styling */
+table.colsi {
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #dee2e6;
+  width: 100%;
+  overflow: hidden;
+}
+
+table.colsi td,
+table.colsi th {
+  border: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+table.colsi tr:last-child td,
+table.colsi tr:last-child th {
+  border-bottom: none !important;
+}
+
+/* Round corners for first and last cells */
+table.colsi tr:first-child td:first-child,
+table.colsi tr:first-child th:first-child {
+  border-top-left-radius: 7px;
+}
+
+table.colsi tr:first-child td:last-child,
+table.colsi tr:first-child th:last-child {
+  border-top-right-radius: 7px;
+}
+
+table.colsi tr:last-child td:first-child,
+table.colsi tr:last-child th:first-child {
+  border-bottom-left-radius: 7px;
+}
+
+table.colsi tr:last-child td:last-child,
+table.colsi tr:last-child th:last-child {
+  border-bottom-right-radius: 7px;
+}
+
+pre {
+  font-size: 12px;
+}
+.icon-warning-sign {
+  font-size: 30px;
+  margin-right: 10px;
+  display: block;
+  float: left;
+}
+/* BACK TO TOP
+----------------------------------------------------------------------------------------*/
+a.to-top {
+  background: url('../images/theme/up.png') no-repeat;
+  display: block;
+  float: right;
+  width: 25px;
+  height: 25px;
+  text-indent: -9999px;
+  margin-top: -28px;
+}
+/* EXCEPTIONS FOR SPECIFIC SITUATIONS
+----------------------------------------------------------------------------------------*/
+/* D-I-D AREA
+----------------------------------------------------------------------------------------*/
+
+ul.markdown-toc
+{
+  margin: 4px;
+  padding: 4px;
+  float: right;
+  z-index: 10;
+  width: 30%;
+  background-color:  var(--toc-box-bg-color);
+  border: var(--toc-box-border);
+}
+
+ul.markdown-toc p
+{
+  font-size: 10px;
+  font-weight: bold;
+  margin: 5px;
+  padding: 0px;
+}
+
+ul.markdown-toc p.link
+{
+  font-size: 10px;
+  padding-left: 8px;
+  margin: 0px;
+}
+ 
+/* Box look only; placement (column beside the text) is in _sass/custom/custom.scss */
+div.markdown-toc
+{
+  padding: 4px;
+  background-color:  var(--toc-box-bg-color);
+  border: var(--toc-box-border);
+}
+
+div.markdown-toc p
+{
+  font-size: 10px;
+  font-weight: bold;
+  margin: 5px;
+  padding: 0px;
+}
+
+div.markdown-toc p.link
+{
+  font-size: 10px;
+  padding-left: 8px;
+  margin: 0px;
+}
+
+/* Fix to avoid truncating letter descenders in headings */
+h1, h2, h3, h4, h5, h6, .title {
+  overflow: visible;
+  margin: 1em 0 0.4em 0;
+}
+
+/* Common content for section numbering */
+body{counter-reset:section}
+h2{counter-reset:sub-section}
+h3{counter-reset:composite}
+h4{counter-reset:detail}
+h5{counter-reset:more-detail}
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) "." counter(section) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(section) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(section) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(section) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(section) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+
+/* ============ downloads css ============= */
+
+a[href$=".sch"]:after, a[href$=".xlsx"]:after, a[href$=".zip"]:after, a[href$=".tgz"]:after, a[href$=".xml"]:not([no-download^="true"]):after, a[href$=".json"]:not([no-download^="true"]):after, a[href$=".csv"]:after, a[href$=".ttl"]:not([no-download^="true"]):after {
+  content: url(../images/download.png);
+  display: inline-block;
+  text-decoration: none;
+  padding-left: 3px;
+}
+
+/* =========== external links ============= */
+p a[href^="http://"]:not([no-external^="true"]):after,p a[href^="https://"]:not([no-external^="true"]):after {
+    content: url(../images/external.png);
+    display: inline-block;
+    text-decoration: none;
+    padding-left: 3px;
+}
+
+li a[href^="http://"]:not([no-external^="true"]):after,li a[href^="https://"]:not([no-external^="true"]):after {
+    content: url(../images/external.png);
+    display: inline-block;
+    text-decoration: none;
+    padding-left: 3px;
+}
+
+/* ----------New content for ballot styling------*/
+
+.new-content::before {
+  white-space: pre;
+  content: "New Content\A ";
+  color: red;
+  font-weight: bold;}
+.new-content{
+    margin: 5px;
+    padding: 10px;
+    color: #3c763d;
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+}
+
+.modified-content::before {
+  white-space: pre;
+  content: "Modified Content\A ";
+  color: red;
+  font-weight: bold;}
+.modified-content{
+    margin: 5px;
+    padding: 10px;
+    color: #784212;
+    background-color: #fef9e7;
+    border-color: #f9e79f;
+}
+
+.bg-success{
+    color: #3c763d;
+    background-color: #dff0d8;
+    border-color: #bce8f1;
+}
+
+.bg-info{
+    color: #31708f;
+    background-color: #d9edf7;
+    border-color: #d6e9c6;
+}
+
+.bg-warning{
+    color: #8a6d3b;
+    background-color: #fcf8e3;
+    border-color: #faebcc;
+}
+
+.bg-danger{
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+}
+
+
+.feedback {
+  color: #e0e0e0;
+  padding:1px ;
+  font-size: 80%;
+  background-size: 17px 17px;
+  background-position: left center;
+  background-repeat: no-repeat;
+  margin-left: 7px;
+  padding-left: 7px;
+  padding-right: 7px;
+  float: right ; /* none or right */
+  border-radius: 6px;
+  border: 0.5px solid #ffffff;
+}
+
+.feedback:hover  {
+  color: #101010;
+  border: 0.5px solid #777;
+  background-color: #f7f7f7;
+}
+
+.feedback:after {  /* 'feedback:before' or after for icon before or after text  */
+  content: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDY0IDY0IiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxNiAxNiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCguMzE4NzIgMCAwIC4zMTg3MiAtMi4xNDYxIC0yLjE3NTcpIiBmaWxsPSIjODgyMjIyIj48cGF0aCBkPSJtNTUuNzM2IDEzLjYzNi00LjM2OC00LjM2MmMtMC40NTEtMC40NTEtMS4wNDQtMC42NzctMS42MzYtMC42NzdzLTEuMTg0IDAuMjI1LTEuNjM1IDAuNjc2bC0zLjQ5NCAzLjQ4NCA3LjYzOSA3LjYyNiAzLjQ5NC0zLjQ4M2MwLjkwMy0wLjkwMiAwLjkwMy0yLjM2NSAwLTMuMjY0eiIvPjxwb2x5Z29uIHBvaW50cz0iMjEuOTIyIDM1LjM5NiAyOS41NjIgNDMuMDIzIDUwLjYwNyAyMi4wMTcgNDIuOTY3IDE0LjM5Ii8+PHBvbHlnb24gcG9pbnRzPSIyNy45MTMgNDQuNjU0IDIwLjI3MyAzNy4wMjggMTguNjQyIDQ2LjI4Ii8+PHBhdGggZD0ibTQxLjM5MyA1MC40MDNoLTI4LjgwNnYtMjguODA2aDIwLjMyOWw1LjAxLTVoLTI3LjEwNmMtMS43NzkgMC0zLjIzNCAxLjQ1NS0zLjIzNCAzLjIzNHYzMi4zMzljMCAxLjc3OSAxLjQ1NSAzLjIzNCAzLjIzNCAzLjIzNGgzMi4zMzljMS43NzkgMCAzLjIzNC0xLjQ1NSAzLjIzNC0zLjIzNHYtMjMuMTIxbC01IDQuOTkxeiIvPjwvZz48L3N2Zz4K')!important;
+}
+
+.feedback:before {  /* 'feedback:before' or after for icon before or after text  */
+  content: none !important;
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+.copy-text {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.copy-text .btn-copy{
+  visibility: hidden;
+}
+
+.copy-text:hover .btn-copy {
+  visibility: visible;
+}
+
+.btn-copy {
+  height: 14px;
+  width: 17px;
+  background-image: url('../ico/noun_copy to clipboard_1669410.png');
+  background-size: 22px;
+  padding: 0px 0px; 
+  border-width: 0px;
+  background-color: transparent;
+}
+
+
+code[class*="language-"],
+pre[class*="language-"] {
+    text-shadow: none;
+}
+
+/* Search results should not affect sidebar or main content layout */
+.search {
+  position: relative;
+}
+
+.search-results {
+  z-index: 1000;
+  max-width: 100%;
+}
+
+@media (min-width: 55.5rem) {
+  .search-results {
+    max-width: 23.5rem;
+  }
+}
+
+/* Prevent search active state from affecting sidebar */
+.search-active .side-bar {
+  z-index: 1;
+}
+
+.search-active .main {
+  position: relative;
+}
+
+/* jQuery UI tabs (resource pages): jQuery UI 1.14's flat base theme with the
+   colours of base2's earlier jQuery UI 1.11 theme, and normal link colours
+   inside widgets (the 1.14 theme greys them out) */
+.ui-widget-content a {
+  color: var(--link-color);
+}
+.ui-widget-header {
+  border: 1px solid #efefef;
+  background: #eeeeee;
+}
+.ui-state-default,
+.ui-widget-content .ui-state-default,
+.ui-widget-header .ui-state-default {
+  border: 1px solid #cccccc;
+  background: #f6f6f6;
+  font-weight: bold;
+  color: var(--link-color);
+}
+.ui-state-default a,
+.ui-state-default a:link,
+.ui-state-default a:visited {
+  color: var(--link-color);
+}
+.ui-state-hover,
+.ui-widget-content .ui-state-hover,
+.ui-widget-header .ui-state-hover,
+.ui-state-focus,
+.ui-widget-content .ui-state-focus,
+.ui-widget-header .ui-state-focus {
+  border: 1px solid #fbcb09;
+  background: #fdf5ce;
+  color: var(--link-hover-color);
+}
+.ui-state-hover a,
+.ui-state-hover a:hover,
+.ui-state-focus a,
+.ui-state-focus a:hover {
+  color: var(--link-hover-color);
+}
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active {
+  border: 1px solid #fbd850;
+  background: #ffffff;
+  font-weight: bold;
+  color: var(--navbar-bg-color);
+}
+.ui-state-active a,
+.ui-state-active a:link,
+.ui-state-active a:visited {
+  color: var(--navbar-bg-color);
+}
+
+/* Typography: one font family (palette 43-46) instead of fhir.css's Verdana
+   on p/li/td/tr and Helvetica/Arial elsewhere */
+body,
+h1, h2, h3, h4, h5, h6,
+p, li, td, tr, th,
+input, button, select, textarea,
+.ui-widget, .ui-widget input, .ui-widget select, .ui-widget textarea, .ui-widget button {
+  font-family: var(--font-family);
+}
+body,
+p, li {
+  font-size: var(--font-size-base);
+}
+#main-content p,
+#main-content li {
+  line-height: 1.6;
+}
+td, tr, th,
+#segment-breadcrumb, #segment-breadcrumb li, .page-nav,
+#ig-status p,
+#segment-footer p, #segment-footer li,
+div.markdown-toc li {
+  font-size: var(--font-size-small);
+}
+code, pre, kbd, samp, tt {
+  font-family: var(--font-family-mono);
+}

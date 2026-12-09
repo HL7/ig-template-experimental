@@ -1,0 +1,12 @@
+{% assign localPage = page.path | split: "/" | last %}{% include fragment-pagebegin.html lang=include.lang %}
+{%- assign pageLabel = site.data.pages[localPage].label | default: "" -%}
+<!--ReleaseHeader--><p id="publish-box">Publish Box goes here</p><!--EndReleaseHeader-->
+<h2><span class="heading-number">{{ pageLabel | escape }}</span> {{site.data.pages[localPage].titlelang[include.lang] | escape_once}}</h2>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/heading-numbers.js" data-page-label="{{ pageLabel | escape }}"> </script>
+{% if localPage == 'index.html' %}
+{% include fragment-igTable.html lang=include.lang %}
+{% endif %}
+{% include fragment-pageTable.html lang=include.lang %}
+{% assign path = page.path | split: '.html' %}
+{% include {{path}}.xml %}
+{% include fragment-pageend.html lang=include.lang %}
