@@ -31,3 +31,9 @@ output_old
 .index.json
 .index.db
 Requirements-fromNarrative.json
+
+# Kept locally, not part of the template #
+###########################################
+ml-template/
+PLAN-base2.md
+rename_unused_files.js
