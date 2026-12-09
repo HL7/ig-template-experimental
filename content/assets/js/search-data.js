@@ -32,46 +32,6 @@ window.jtdSearchData = {
       {%- endif -%}
       {%- comment -%}base2 pages include the whole template; index only the page body{%- endcomment -%}
       {%- assign page_content = page.content | split: '<div class="page-main" role="main">' | last | split: '<!-- /page-main -->' | first -%}
-      {%- comment -%}Leave out the tables the publisher generates (data-fhir="generated": code lists,
-        expansions, bundle entries): they make most of the index in large IGs. Tables can
-        be nested, so skip_depth counts the open tables inside the one being left out.{%- endcomment -%}
-      {%- if page_content contains 'data-fhir="generated"' -%}
-        {%- assign table_parts = page_content | split: '<table' -%}
-        {%- assign kept = table_parts[0] -%}
-        {%- assign skip_depth = 0 -%}
-        {%- for part in table_parts offset: 1 -%}
-          {%- if skip_depth > 0 -%}
-            {%- assign skip_depth = skip_depth | plus: 1 -%}
-          {%- else -%}
-            {%- assign table_tag = part | split: '>' | first -%}
-            {%- if table_tag contains 'data-fhir="generated"' -%}
-              {%- assign skip_depth = 1 -%}
-            {%- endif -%}
-          {%- endif -%}
-          {%- if skip_depth == 0 -%}
-            {%- assign kept = kept | append: '<table' | append: part -%}
-          {%- else -%}
-            {%- comment -%}@ keeps a trailing empty segment, which split would drop{%- endcomment -%}
-            {%- assign segments = part | append: '@' | split: '</table>' -%}
-            {%- for segment in segments offset: 1 -%}
-              {%- assign seg = segment -%}
-              {%- if forloop.last -%}
-                {%- assign seg_end = seg.size | minus: 1 -%}
-                {%- assign seg = seg | slice: 0, seg_end -%}
-              {%- endif -%}
-              {%- if skip_depth > 0 -%}
-                {%- assign skip_depth = skip_depth | minus: 1 -%}
-                {%- if skip_depth == 0 -%}
-                  {%- assign kept = kept | append: ' ' | append: seg -%}
-                {%- endif -%}
-              {%- else -%}
-                {%- assign kept = kept | append: '</table>' | append: seg -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-        {%- endfor -%}
-        {%- assign page_content = kept -%}
-      {%- endif -%}
       {%- comment -%}Pages the publisher generates from layouts (examples, history) are not in pages.json: use their first heading{%- endcomment -%}
       {%- assign h2_parts = page_content | split: '<h2' -%}
       {%- assign first_h2 = h2_parts[1] | split: '</h2>' | first | prepend: '<h2' | strip_html | strip -%}
