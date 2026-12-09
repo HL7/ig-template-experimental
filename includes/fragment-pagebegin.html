@@ -6,7 +6,7 @@
 {% else %}
 {% assign dir = 'ltr' %}
 {% endif %}
-<html lang="{{ include.lang | default: site.lang | default: 'en-US' }}" dir="{{dir}}">
+<html lang="{{ include.lang | default: site.lang | default: 'en-US' | escape }}" dir="{{dir | escape}}">
 {% include head.html %}
 <body>
 

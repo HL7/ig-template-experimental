@@ -12,16 +12,16 @@
   <div class="container">
     <div class="breadcrumb-wrapper">
       <ul class="breadcrumb">
-        {{site.data.pages[localPage].breadcrumblang[lang]}}
+        {% comment %}HTML the publisher produces (the breadcrumb list items): not escaped{% endcomment %}{{site.data.pages[localPage].breadcrumblang[lang]}}
       </ul>
 {%- if shownav == 'y' -%}
       <span class="breadcrumb-nav">
 {%- if site.data.pages[localPage].previous -%}
-        <a href="{{site.data.pages[localPage].previous}}">{{site.data.stringsBase[lang]['PrevPage'] | default: '< prev' | escape_once}}</a> |
+        <a href="{{site.data.pages[localPage].previous | escape}}">{{site.data.stringsBase[lang]['PrevPage'] | default: '< prev' | escape_once}}</a> |
 {%- endif -%}
-        <a href="#bottom">{{site.data.stringsBase[lang]['PageBottom'] | default: 'bottom'}}</a>
+        <a href="#bottom">{{site.data.stringsBase[lang]['PageBottom'] | default: 'bottom' | escape_once}}</a>
 {%- if site.data.pages[localPage].next -%}
-        | <a href="{{site.data.pages[localPage].next}}">{{site.data.stringsBase[lang]['NextPage'] | default: 'next >' | escape_once}}</a>
+        | <a href="{{site.data.pages[localPage].next | escape}}">{{site.data.stringsBase[lang]['NextPage'] | default: 'next >' | escape_once}}</a>
 {%- endif -%}
       </span>
 {%- endif -%}

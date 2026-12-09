@@ -39,6 +39,23 @@ In the container:
 3. keep `~/.fhir` in a Docker volume, so the IG Publisher and the packages are downloaded only once;
    its `fhir-settings.json` needs `"trustedTemplates" : ["fhir.experimental.template"]`
 
+## Rules for trusted templates
+
+The template follows the [rules for authors of trusted IG templates](https://github.com/HL7/ig-template-base2/blob/master/AUTHOR-RULES.md),
+so it can be put on the IG Publisher's trusted list. It has no `scripts/` or `config.json` of its own, so the rules
+on ant scripts and transforms don't apply; for its pages, this means:
+
+- no Jekyll configuration (`_config.yml`) and no Jekyll plugins (rule 13)
+- every value from the IG is escaped for where it goes; the few values left unescaped are HTML the publisher
+  produces, and are marked with a comment (rule 14)
+- no inline scripts or event handlers: every script is a `.js` file in `content/assets/js/`, and any value it
+  needs from Liquid is in an escaped `data-` attribute of its `<script>` tag (rules 15, 16, 18)
+- every page starts its `<head>` with the content security policy, and loads `fhir-publisher-scripts.js`
+  (rules 17, 18)
+- scripts insert IG data as text, never as HTML (rule 21); `search-data.js` writes every value with `jsonify` (rule 20)
+
+Check any change to the `.js` files against these rules before it's released (rule 23).
+
 ## Repository layout
 
 The layout follows [ig-template-base2](https://github.com/HL7/ig-template-base2) and other template repositories:

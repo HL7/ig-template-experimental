@@ -4,27 +4,27 @@
 {%- assign position = include.position | default: "top" -%}
 
 {%- if shownav == 'y' -%}
-<div class="page-nav page-nav-{{ position }}">
+<div class="page-nav page-nav-{{ position | escape }}">
   <table style="width:100%">
     <tbody>
       <tr>
         <td style="text-align:var(--ig-left, left);">&#xA0;
 {%- if site.data.pages[localPage].previous -%}
-          <a href="{{site.data.pages[localPage].previous}}">{{site.data.stringsBase[lang]['PrevPage'] | default: '< prev' | escape_once}}</a>
+          <a href="{{site.data.pages[localPage].previous | escape}}">{{site.data.stringsBase[lang]['PrevPage'] | default: '< prev' | escape_once}}</a>
 {%- else -%}
           <span style="visibility:hidden">{{site.data.stringsBase[lang]['PrevPage'] | default: '< prev' | escape_once}}</span>
 {%- endif -%}
         </td>
         <td style="text-align:center">
 {%- if position == 'top' -%}
-          <a href="#bottom">{{site.data.stringsBase[lang]['PageBottom'] | default: 'bottom'}}</a>
+          <a href="#bottom">{{site.data.stringsBase[lang]['PageBottom'] | default: 'bottom' | escape_once}}</a>
 {%- else -%}
-          <a href="#top">{{site.data.stringsBase[lang]['PageTop'] | default: 'top'}}</a>
+          <a href="#top">{{site.data.stringsBase[lang]['PageTop'] | default: 'top' | escape_once}}</a>
 {%- endif -%}
         </td>
         <td style="text-align:var(--ig-right, right);">&#xA0;
 {%- if site.data.pages[localPage].next -%}
-          <a href="{{site.data.pages[localPage].next}}">{{site.data.stringsBase[lang]['NextPage'] | default: 'next >' | escape_once}}</a>
+          <a href="{{site.data.pages[localPage].next | escape}}">{{site.data.stringsBase[lang]['NextPage'] | default: 'next >' | escape_once}}</a>
 {%- else -%}
           <span style="visibility:hidden">{{site.data.stringsBase[lang]['NextPage'] | default: 'next >' | escape_once}}</span>
 {%- endif -%}
