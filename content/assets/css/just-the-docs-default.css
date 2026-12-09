@@ -7540,7 +7540,7 @@ pre.highlight {
     display: block !important;
     padding: 0 !important;
   }
-  main:has(div.markdown-toc) {
+  .page-main:has(div.markdown-toc) {
     padding: 0 !important;
   }
   .main-header {
@@ -7766,7 +7766,7 @@ div.opaque {
   border-right: var(--toc-box-border-left) !important;
 }
 @media (min-width: 75rem) {
-  [dir=rtl] main:has(div.markdown-toc) {
+  [dir=rtl] .page-main:has(div.markdown-toc) {
     padding-right: 0;
     padding-left: calc(var(--toc-width) + 2rem);
   }
@@ -7791,7 +7791,7 @@ div.markdown-toc {
 }
 
 @media (min-width: 75rem) {
-  main:has(div.markdown-toc) {
+  .page-main:has(div.markdown-toc) {
     padding-right: calc(var(--toc-width) + 2rem);
   }
   div.markdown-toc {

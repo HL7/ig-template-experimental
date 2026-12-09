@@ -14,7 +14,7 @@ div.markdown-toc {
 }
 
 @media (min-width: $toc-column-min-width) {
-  main:has(div.markdown-toc) {
+  .page-main:has(div.markdown-toc) {
     padding-right: calc(var(--toc-width) + #{$toc-column-gap});
   }
 
