@@ -1,5 +1,7 @@
 # fhir.experimental.template
 
+Experimental repository for template work. **Do not use it for published IGs.**
+
 An experimental FHIR IG template with a [just-the-docs](https://just-the-docs.com/) look:
 a left sidebar for navigation, a top bar with search, a language selector and light and dark colour schemes.
 It is based on `fhir2.base.template`, so it supports multilingual IGs (`i18n-lang`), RTL languages and
