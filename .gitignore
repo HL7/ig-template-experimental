@@ -37,3 +37,8 @@ Requirements-fromNarrative.json
 ml-template/
 PLAN-base2.md
 rename_unused_files.js
+
+# Personal editor settings #
+############################
+.claude/
+.vscode/
