@@ -31,7 +31,7 @@ window.jtdSearchData = {
         {%- assign localPage = 'index.html' -%}
       {%- endif -%}
       {%- comment -%}base2 pages include the whole template; index only the page body{%- endcomment -%}
-      {%- assign page_content = page.content | split: '<main>' | last | split: '</main>' | first -%}
+      {%- assign page_content = page.content | split: '<div class="page-main" role="main">' | last | split: '<!-- /page-main -->' | first -%}
       {%- comment -%}Pages the publisher generates from layouts (examples, history) are not in pages.json: use their first heading{%- endcomment -%}
       {%- assign h2_parts = page_content | split: '<h2' -%}
       {%- assign first_h2 = h2_parts[1] | split: '</h2>' | first | prepend: '<h2' | strip_html | strip -%}

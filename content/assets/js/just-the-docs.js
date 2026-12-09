@@ -102,6 +102,18 @@ function initSearch() {
     if (window.jtdSearchData) {
       var docs = window.jtdSearchData;
 
+      // The index has HTML character references (&lt; &#xA0;): decode them,
+      // as text, in a document that runs nothing (AUTHOR-RULES.md rule 21)
+      var parser = new DOMParser();
+      function decode(s) {
+        return s ? parser.parseFromString(s, 'text/html').documentElement.textContent : s;
+      }
+      for (var d in docs) {
+        docs[d].doc = decode(docs[d].doc);
+        docs[d].title = decode(docs[d].title);
+        docs[d].content = decode(docs[d].content);
+      }
+
       // One index for all languages (urls are /<lang>/page.html): keep this
       // page's language and link relative to the IG root
       var langPrefix = '/' + document.documentElement.lang + '/';
