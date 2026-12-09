@@ -8,7 +8,7 @@ fsh-generated
 
 # Don't commit this because it's so large #
 ###########################################
-/input-cache/publisher.jar
+publisher.jar
 
 # Windows generated files #
 ###########################
@@ -23,8 +23,8 @@ nul
 # backup files #
 ################
 *.bak
-/output_new
-/output_old
+output_new
+output_old
 
 # IG Publisher caches and generated files #
 ############################################
