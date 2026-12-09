@@ -46,7 +46,7 @@ The layout follows [ig-template-base2](https://github.com/HL7/ig-template-base2)
 | Path | Content |
 |---|---|
 | `package/package.json` | The package id, version, description and base template |
-| `config/`, `content/`, `includes/`, `layouts/` | The Jekyll configuration, assets, page includes and layouts; they replace or add to those of `fhir2.base.template` |
+| `content/`, `includes/` | The assets (styles, scripts, images) and page includes; they replace or add to those of `fhir2.base.template` |
 | `_installDev.bat`, `_installDev.sh` | Install the template in the local package cache as `#dev` |
 | `STYLING-GUIDE.md` | How the styles are organised and how to change them |
 

@@ -135,7 +135,7 @@ function initSearch() {
         }
       }
 
-      lunr.tokenizer.separator = {{ site.search.tokenizer_separator | default: site.search_tokenizer_separator | default: "/[\s\-/]+/" }}
+      lunr.tokenizer.separator = /[\s\-/]+/;
 
       var index = lunr(function(){
         this.ref('id');
@@ -147,7 +147,6 @@ function initSearch() {
         this.metadataWhitelist = ['position']
 
         for (var i in docs) {
-          {% include custom-index.js %}
           this.add({
             id: i,
             title: docs[i].title,
@@ -189,18 +188,6 @@ function searchLoaded(index, docs) {
   var mainHeader = document.getElementById('main-header');
   var currentInput;
   var currentSearchIndex = 0;
-
-  {%- if site.search.focus_shortcut_key %}
-  // add event listener on ctrl + <focus_shortcut_key> for showing the search input
-  jtd.addEvent(document, 'keydown', function (e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === '{{ site.search.focus_shortcut_key }}') {
-      e.preventDefault();
-
-      mainHeader.classList.add('nav-open');
-      searchInput.focus();
-    }
-  });
-  {%- endif %}
 
   function showSearch() {
     document.documentElement.classList.add('search-active');
@@ -342,7 +329,7 @@ function searchLoaded(index, docs) {
             var previewEnd = position[0] + position[1];
             var ellipsesBefore = true;
             var ellipsesAfter = true;
-            for (var k = 0; k < {{ site.search.preview_words_before | default: 5 }}; k++) {
+            for (var k = 0; k < 5; k++) {
               var nextSpace = doc.content.lastIndexOf(' ', previewStart - 2);
               var nextDot = doc.content.lastIndexOf('. ', previewStart - 2);
               if ((nextDot >= 0) && (nextDot > nextSpace)) {
@@ -357,7 +344,7 @@ function searchLoaded(index, docs) {
               }
               previewStart = nextSpace + 1;
             }
-            for (var k = 0; k < {{ site.search.preview_words_after | default: 10 }}; k++) {
+            for (var k = 0; k < 10; k++) {
               var nextSpace = doc.content.indexOf(' ', previewEnd + 1);
               var nextDot = doc.content.indexOf('. ', previewEnd + 1);
               if ((nextDot >= 0) && (nextDot < nextSpace)) {
@@ -417,7 +404,7 @@ function searchLoaded(index, docs) {
         resultLink.appendChild(resultPreviews);
 
         var content = doc.content;
-        for (var j = 0; j < Math.min(previewPositions.length, {{ site.search.previews | default: 3 }}); j++) {
+        for (var j = 0; j < Math.min(previewPositions.length, 3); j++) {
           var position = previewPositions[j];
 
           var resultPreview = document.createElement('div');
@@ -670,5 +657,3 @@ jtd.onReady(function(){
 {%- endif %}
 
 })(window.jtd = window.jtd || {});
-
-{% include custom.js %}
