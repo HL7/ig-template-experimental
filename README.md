@@ -64,6 +64,8 @@ The layout follows [ig-template-base2](https://github.com/HL7/ig-template-base2)
 |---|---|
 | `package/package.json` | The package id, version, description and base template |
 | `content/`, `includes/` | The assets (styles, scripts, images) and page includes; they replace or add to those of `fhir2.base.template` |
+| `sass/` | The Sass sources of the just-the-docs stylesheets; not part of what IGs use |
+| `_buildCss.bat`, `_buildCss.sh` | Compile `sass/` into `content/assets/css/just-the-docs-default.css` and `-dark.css` (in Docker); run after every change in `sass/` |
 | `_installDev.bat`, `_installDev.sh` | Install the template in the local package cache as `#dev` |
 | `STYLING-GUIDE.md` | How the styles are organised and how to change them |
 

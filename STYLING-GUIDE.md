@@ -1,6 +1,6 @@
 # Template Styling Guide
 
-This document describes all configurable colors and parameters available in this FHIR IG template. All CSS variables are defined in `package/content/assets/css/project.css` within the `:root` selector.
+This document describes all configurable colors and parameters available in this FHIR IG template. All CSS variables are defined in `content/assets/css/project.css` within the `:root` selector.
 
 ## How to Customize
 
@@ -185,7 +185,7 @@ To add a full border to the TOC box:
 
 ## SCSS Variables (Advanced)
 
-Additional styling is controlled in `package/content/_sass/color_schemes/light.scss`. These are SCSS variables that are compiled at build time:
+Additional styling is controlled in `sass/color_schemes/light.scss`. These are SCSS variables: after changing them, run `_buildCss.bat` (Windows) or `./_buildCss.sh`, which compile `sass/` into `content/assets/css/just-the-docs-default.css` and `just-the-docs-dark.css` (in Docker, with the `hl7fhir/ig-publisher-base` image), and commit the `.css` files with the change. The template ships CSS, not Sass, so Jekyll compiles nothing while it builds an IG:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -200,8 +200,8 @@ Additional styling is controlled in `package/content/_sass/color_schemes/light.s
 
 | File | Purpose |
 |------|---------|
-| `package/content/assets/css/project.css` | Main CSS variables (runtime) |
-| `package/content/_sass/color_schemes/light.scss` | Theme-specific SCSS styles |
-| `package/content/_sass/custom/custom.scss` | Custom SCSS overrides |
-| `package/includes/fhir-menu.html` | Menu transformation and TOC positioning JS |
+| `content/assets/css/project.css` | Main CSS variables (runtime) |
+| `sass/color_schemes/light.scss`, `sass/color_schemes/dark.scss` | Theme-specific SCSS styles (compiled by `_buildCss`) |
+| `sass/custom/custom.scss` | Custom SCSS overrides (compiled by `_buildCss`) |
+| `includes/fhir-menu.html`, `content/assets/js/fhir-menu.js` | Menu styles, and the script that turns `menu.xml` into the sidebar menu |
 
