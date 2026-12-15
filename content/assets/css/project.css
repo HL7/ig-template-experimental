@@ -1235,9 +1235,11 @@ pre[class*="language-"] {
   position: relative;
 }
 
-/* jQuery UI tabs (resource pages): jQuery UI 1.14's flat base theme with the
-   colours of base2's earlier jQuery UI 1.11 theme, and normal link colours
-   inside widgets (the 1.14 theme greys them out) */
+/* jQuery UI tabs (resource pages): base2's jQuery UI theme with this template's
+   text size and link colours */
+.ui-widget {
+  font-size: 1em;
+}
 .ui-widget-content a {
   color: var(--link-color);
 }

@@ -1,11 +1,13 @@
 
 <link href="fhir.css" rel="stylesheet"/>
 
-<!-- Bootstrap core CSS -->
-<link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+<!-- Bootstrap core CSS (base2). Screen only: its print rules reset every colour and
+     background, which removes the lines of the FHIR tree tables -->
+<link href="assets/css/bootstrap-fhir.css" rel="stylesheet" media="screen"/>
+<link href="assets/css/bootstrap-overrides.css" rel="stylesheet"/>
 
 <!-- Libraries before project.css, so project rules win -->
-<link href="assets/css/jquery-ui-1.14.2.min.css" rel="stylesheet"/>
+<link href="assets/css/jquery-ui.css" rel="stylesheet"/>
 
 <!-- Tables of base2's Liquid narratives -->
 <link href="assets/css/liquid.css" rel="stylesheet"/>

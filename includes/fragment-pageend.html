@@ -33,8 +33,8 @@
 </div>  <!-- /main -->
   </div>  <!-- /content-wrapper -->
 
-<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/jquery-3.7.1.min.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
-<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/jquery-ui-1.14.2.min.js"> </script>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/jquery-ui.min.js"> </script>
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/flags.js"> </script>
 {% if includetabscripts %}
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/tabs.js"> </script>
@@ -45,15 +45,15 @@
 
 <!-- JS and analytics only. -->
 <!-- No Bootstrap JS: the menu is the jtd sidebar (fhir-menu.html), copy buttons use copy-btn.js -->
-<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/anchor-5.0.0.min.js"> </script>
-<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/clipboard-2.0.11.min.js"> </script>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/anchor.min.js"> </script>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/clipboard.min.js"> </script>
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/copy-btn.js"> </script>
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/anchor-hover.js"> </script>
 <!-- Code colours (base2): prism.css is in head_custom.html -->
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism.js"> </script>
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism-fhirpath.js"> </script>
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism-cql.js"> </script>
-{% include mermaid.html %}
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/mermaid-init.js"> </script>
 <!-- Analytics Below
 ================================================== -->
 </body>
