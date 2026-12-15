@@ -322,7 +322,7 @@ body {
 /* SCAFFOlDING OBJECTS
 ----------------------------------------------------------------------------------------*/
 #logo {
-  float: left;
+  float: var(--ig-left);
   margin-top: 6px;
   margin-left: 20px;
   margin-bottom: 4px;
@@ -334,7 +334,7 @@ body {
 
 #fcp-nav {
   line-height: 50px;
-  float: right;
+  float: var(--ig-right);
 }
 
 #fcp-nav a {
@@ -343,26 +343,26 @@ body {
 
 #project-nav {
   line-height: 50px;
-  float: left;
+  float: var(--ig-left);
   margin-top: 8px;
   margin-bottom: 8px;
   color: #808080;
 }
 #project-logo {
-  float: left;
+  float: var(--ig-left);
   margin-left: 3px;
 }
 
 #family-nav {
     line-height: 50px;
-    float: right;
+    float: var(--ig-right);
     margin-top: 4px;
     margin-bottom: 8px;
     color: #808080;
 }
 
 #family-logo {
-  float: right;
+  float: var(--ig-right);
   margin-left: 6px;
 }
 
@@ -404,7 +404,7 @@ body {
   background-image: url('../images/dragon.png');
   background-size: 150px 150px;
   display: inline-block;
-  float:left;
+  float: var(--ig-left);
   margin-right: 10px;
   width: 150px;
   height: 150px;
@@ -439,6 +439,25 @@ blockquote.stu-note {
 	padding:10px;
     background-color: var(--stu-note-background-color);
     border-left-color: var(--stu-note-border-left-color);
+}
+
+div.fhir-conformance {
+  position: relative;
+  padding-left: 0;        /* no indentation */
+  margin-left: 0;         /* don't add any margin */
+}
+
+div.fhir-conformance::before {
+  content: '';
+  position: absolute;
+  left: -12px;            /* floats outside to the left */
+  top: 0.55em;
+  bottom: 0;
+  width: 8px;
+
+  border-left: 1px solid #aaa;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #aaa;
 }
 
 
@@ -679,14 +698,14 @@ a:focus {
   overflow: hidden;
 }
 .nav-listing > li {
-  float: left;
+  float: var(--ig-left);
   width: 25%;
 }
 .nav-listing > li > a {
   padding: 2px 6px;
 }
 .sectioncount {
-  x-float: right;
+  x-float: var(--ig-right);
   x-color: #555555;
   x-font-size: 12px;
 }
@@ -703,7 +722,7 @@ h6.underlined {
   padding-bottom: 0.2em;
 }
 p > img {
-  float: left;
+  float: var(--ig-left);
   margin-top: 0;
   margin-right: 10px;
   margin-bottom: 10px;
@@ -787,14 +806,14 @@ pre {
   font-size: 30px;
   margin-right: 10px;
   display: block;
-  float: left;
+  float: var(--ig-left);
 }
 /* BACK TO TOP
 ----------------------------------------------------------------------------------------*/
 a.to-top {
   background: url('../images/theme/up.png') no-repeat;
   display: block;
-  float: right;
+  float: var(--ig-right);
   width: 25px;
   height: 25px;
   text-indent: -9999px;
@@ -809,7 +828,7 @@ ul.markdown-toc
 {
   margin: 4px;
   padding: 4px;
-  float: right;
+  float: var(--ig-right);
   z-index: 10;
   width: 30%;
   background-color:  var(--toc-box-bg-color);
@@ -898,30 +917,212 @@ li a[href^="http://"]:not([no-external^="true"]):after,li a[href^="https://"]:no
 
 /* ----------New content for ballot styling------*/
 
-.new-content::before {
+/* Table rows: the label is in the first cell (base2 puts it left of the table,
+   which is over the menu here) and the cells have the colour */
+tr.new-content > :first-child::before {
+  content: "New Content: ";
+  color: red;
+  font-weight: bold;
+}
+tr.new-content > td,
+tr.new-content > th {
+  background-color: #dff0d8;
+}
+.changes-disabled tr.new-content > :first-child::before {
+  all: unset;
+  content: none;
+}
+.changes-disabled tr.new-content > td,
+.changes-disabled tr.new-content > th {
+  background-color: transparent;
+}
+span.new-content::before,
+li.new-content::before {
+  content: "New Content: ";
+  color: red;
+  font-weight: bold;
+  display: inline-block;
+  margin-right: 0.25em;
+}
+table.new-content::before {
+  display: table-caption;
+  caption-side: top;
+  text-align: left;
+}
+table.new-content::before,
+p.new-content::before,
+div.new-content::before {
   white-space: pre;
   content: "New Content\A ";
   color: red;
-  font-weight: bold;}
-.new-content{
-    margin: 5px;
-    padding: 10px;
+  font-weight: bold;
+}
+/* When both classes are present, ::before handles the label */
+p.fhir-conformance.new-content::before,
+div.fhir-conformance.new-content::before {
+  content: "New Content";
+  display: block;
+  color: red;
+  font-weight: bold;
+  position: static;
+  border: none;
+  width: auto;
+}
+table.new-content::before {
+  display: table-caption;
+  caption-side: top;
+  text-align: left;
+}
+
+
+/* Replicate the bracket using ::after for the combined case */
+p.fhir-conformance.new-content::after,
+div.fhir-conformance.new-content::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 0.55em;
+  bottom: 0;
+  width: 8px;
+  border-left: 1px solid #aaa;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #aaa;
+}
+
+table.new-content,
+tr.new-content{
     color: #3c763d;
     background-color: #dff0d8;
     border-color: #d6e9c6;
 }
+span.new-content,
+li.new-content{
+    color: #3c763d;
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+    padding: 2px;
+}
+p.new-content,
+div.new-content{
+    color: #3c763d;
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+    margin: 5px;
+    padding: 10px;
+}
 
-.modified-content::before {
+.changes-disabled .new-content::before {
+    all:unset;
+}
+.changes-disabled div.fhir-conformance.new-content::before {
+    all:unset;
+}
+.changes-disabled .new-content {
+    margin: revert;
+    padding: revert;
+    color: revert;
+    background-color: revert;
+    border-color: revert;
+}
+/* Table rows: the label is in the first cell (base2 puts it left of the table,
+   which is over the menu here) and the cells have the colour */
+tr.modified-content > :first-child::before {
+  content: "Modified Content: ";
+  color: red;
+  font-weight: bold;
+}
+tr.modified-content > td,
+tr.modified-content > th {
+  background-color: #fef9e7;
+}
+.changes-disabled tr.modified-content > :first-child::before {
+  all: unset;
+  content: none;
+}
+.changes-disabled tr.modified-content > td,
+.changes-disabled tr.modified-content > th {
+  background-color: transparent;
+}
+span.modified-content::before,
+li.modified-content::before {
+  content: "Modified Content: ";
+  color: red;
+  font-weight: bold;
+  display: inline-block;
+  margin-right: 0.25em;
+}
+table.modified-content::before,
+p.modified-content::before,
+div.modified-content::before {
   white-space: pre;
   content: "Modified Content\A ";
   color: red;
-  font-weight: bold;}
-.modified-content{
+  font-weight: bold;
+}
+table.modified-content::before {
+  display: table-caption;
+  caption-side: top;
+  text-align: left;
+}
+p.fhir-conformance.modified-content::before,
+div.fhir-conformance.modified-content::before {
+  content: "Modified Content";
+  display: block;
+  color: red;
+  font-weight: bold;
+  position: static;
+  border: none;
+  width: auto;
+}
+
+/* Replicate the bracket using ::after for the combined case */
+p.fhir-conformance.modified-content::after,
+div.fhir-conformance.modified-content::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 0.55em;
+  bottom: 0;
+  width: 8px;
+  border-left: 1px solid #aaa;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #aaa;
+}
+
+table.modified-content,
+tr.modified-content{
+    color: #784212;
+    background-color: #fef9e7;
+    border-color: #f9e79f;
+}
+span.modified-content,
+li.modified-content{
+    padding: 2px;
+    color: #784212;
+    background-color: #fef9e7;
+    border-color: #f9e79f;
+}
+p.modified-content,
+div.modified-content{
     margin: 5px;
     padding: 10px;
     color: #784212;
     background-color: #fef9e7;
     border-color: #f9e79f;
+}
+
+.changes-disabled .modified-content::before {
+    all:unset;
+}
+.changes-disabled div.fhir-conformance.modified-content::before {
+  all:unset;
+}
+.changes-disabled .modified-content {
+    margin: revert;
+    padding: revert;
+    color: revert;
+    background-color: revert;
+    border-color: revert;
 }
 
 .bg-success{
@@ -959,7 +1160,7 @@ li a[href^="http://"]:not([no-external^="true"]):after,li a[href^="https://"]:no
   margin-left: 7px;
   padding-left: 7px;
   padding-right: 7px;
-  float: right ; /* none or right */
+  float: var(--ig-right) ; /* none or right */
   border-radius: 6px;
   border: 0.5px solid #ffffff;
 }
@@ -1114,3 +1315,14 @@ div.markdown-toc li {
 code, pre, kbd, samp, tt {
   font-family: var(--font-family-mono);
 }
+
+/* Code colours: base2's prism.css, with the light ones darkened to at least
+   4.5:1 (WCAG 1.4.3). Dark theme: sass/color_schemes/dark.scss */
+code .token.punctuation { color: #666666; }
+code .token.comment, code .token.prolog, code .token.doctype, code .token.cdata { color: #5c6b7a; }
+code .token.selector, code .token.attr-name, code .token.string, code .token.char,
+code .token.builtin, code .token.inserted { color: #467000; }
+code .token.operator, code .token.entity, code .token.url { color: #805a2c; background: none; }
+code .token.atrule, code .token.attr-value, code .token.keyword { color: #006a94; }
+code .token.function, code .token.class-name { color: #b8304a; }
+code .token.regex, code .token.important, code .token.variable { color: #8a5a00; }

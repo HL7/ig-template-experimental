@@ -876,13 +876,44 @@ code,
   color: #a6e3a1 !important;
 }
 
-.new-content {
+code[class*=language-],
+pre[class*=language-] {
+  text-shadow: none !important;
+}
+
+code .token.punctuation, code .token.operator, code .token.entity, code .token.url {
+  color: #bac2de !important;
+}
+code .token.comment, code .token.prolog, code .token.doctype, code .token.cdata {
+  color: #a6adc8 !important;
+}
+code .token.property, code .token.tag, code .token.boolean, code .token.number, code .token.constant, code .token.symbol, code .token.deleted {
+  color: #f38ba8 !important;
+}
+code .token.selector, code .token.attr-name, code .token.string, code .token.char, code .token.builtin, code .token.inserted {
+  color: #a6e3a1 !important;
+}
+code .token.atrule, code .token.attr-value, code .token.keyword {
+  color: #89b4fa !important;
+}
+code .token.function, code .token.class-name {
+  color: #f5c2e7 !important;
+}
+code .token.regex, code .token.important, code .token.variable {
+  color: #f9e2af !important;
+}
+
+body:not(.changes-disabled) .new-content,
+body:not(.changes-disabled) tr.new-content > td,
+body:not(.changes-disabled) tr.new-content > th {
   color: #a6e3a1 !important;
   background-color: #1f3326 !important;
   border-color: #2f4d39 !important;
 }
 
-.modified-content {
+body:not(.changes-disabled) .modified-content,
+body:not(.changes-disabled) tr.modified-content > td,
+body:not(.changes-disabled) tr.modified-content > th {
   color: #f9e2af !important;
   background-color: var(--publish-box-bg-color) !important;
   border-color: #5c5030 !important;

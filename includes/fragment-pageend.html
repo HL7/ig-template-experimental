@@ -40,9 +40,7 @@
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/tabs.js"> </script>
 {% endif %}
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/window-hash.js"> </script>
-{% if site.data.info.togglechanges == 'y' %}
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/togglechanges.js"> </script>
-{% endif %}
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/requirements-table.js"> </script>
 
 <!-- JS and analytics only. -->
@@ -51,6 +49,10 @@
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/clipboard-2.0.11.min.js"> </script>
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/copy-btn.js"> </script>
 <script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/anchor-hover.js"> </script>
+<!-- Code colours (base2): prism.css is in head_custom.html -->
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism.js"> </script>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism-fhirpath.js"> </script>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/prism-cql.js"> </script>
 {% include mermaid.html %}
 <!-- Analytics Below
 ================================================== -->
