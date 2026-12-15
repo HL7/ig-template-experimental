@@ -86,7 +86,8 @@ div.markdown-toc {
   }
 
   &[aria-pressed="true"] {
-    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--navbar-bg-color);
+    background-color: var(--btn-text-color);
   }
 
   &:focus-visible {

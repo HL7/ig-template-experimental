@@ -7857,7 +7857,8 @@ div.markdown-toc {
   background-color: rgba(255, 255, 255, 0.1);
 }
 .theme-switch-option[aria-pressed=true] {
-  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--navbar-bg-color);
+  background-color: var(--btn-text-color);
 }
 .theme-switch-option:focus-visible {
   outline: 2px solid var(--btn-text-color);

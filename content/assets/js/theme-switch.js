@@ -32,13 +32,18 @@
     document.documentElement.setAttribute('data-theme-mode', mode);
   }
 
+  // The choice in use: also right when the browser doesn't save it (local files)
+  function current() {
+    return document.documentElement.getAttribute('data-theme-mode');
+  }
+
   apply(chosen());
   if (system && system.addEventListener) {
-    system.addEventListener('change', function() { apply(chosen()); });
+    system.addEventListener('change', function() { apply(current()); });
   }
 
   window.igTheme = {
-    get: chosen,
+    get: current,
     set: function(mode) {
       if (MODES.indexOf(mode) < 0) return;
       try { localStorage.setItem(KEY, mode); } catch (e) {}
@@ -50,7 +55,7 @@
   document.addEventListener('DOMContentLoaded', function() {
     var options = document.querySelectorAll('.theme-switch-option');
     function mark() {
-      var mode = chosen();
+      var mode = current();
       Array.prototype.forEach.call(options, function(option) {
         option.setAttribute('aria-pressed', option.getAttribute('data-theme-mode') === mode ? 'true' : 'false');
       });
