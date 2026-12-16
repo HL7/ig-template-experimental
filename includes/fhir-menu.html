@@ -1,0 +1,159 @@
+{%- comment -%}
+  This include wraps the FHIR IG menu.xml content and transforms it into just-the-docs navigation format
+  The menu.xml from input/includes uses Bootstrap dropdown classes
+  We transform it to use just-the-docs nav-list classes for proper styling
+{%- endcomment -%}
+
+<style>
+/* Fix sidebar alignment - override align-items: flex-end */
+.side-bar {
+  align-items: flex-start !important;
+}
+
+/* Constrain site-nav to sidebar width */
+#site-nav {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Constrain nav-list width */
+.side-bar .nav-list {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove bullets/dashes from all nav lists */
+.side-bar .nav-list,
+.side-bar ul.nav-list,
+#site-nav .nav-list,
+#site-nav ul.nav-list,
+nav .nav-list,
+nav ul.nav-list {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+/* Top-level nav list has no padding, but child lists are indented */
+.side-bar > nav > .nav-list,
+#site-nav > .nav-list {
+  padding-left: 0 !important;
+}
+
+/* Indent child/submenu nav lists */
+.side-bar .nav-list .nav-list,
+#site-nav .nav-list .nav-list {
+  padding-left: 1rem !important;
+}
+
+/* Force all nav list items to have no bullets - very aggressive */
+.side-bar * {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+/* Nuclear option - remove ALL ::before content in sidebar */
+.side-bar *::before {
+  content: "" !important;
+  display: none !important;
+}
+
+.side-bar *::marker {
+  content: "" !important;
+  display: none !important;
+}
+
+/* Remove any borders, underlines, or text decorations that might look like dashes */
+.side-bar * {
+  border: none !important;
+  text-decoration: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* Keyboard focus stays visible in the menu (WCAG 2.4.7) */
+.side-bar a:focus-visible,
+.side-bar button:focus-visible {
+  outline: 2px solid var(--btn-text-color) !important;
+  outline-offset: -2px;
+}
+
+.side-bar .nav-list-link,
+.side-bar .nav-list-item,
+#site-nav .nav-list-link,
+#site-nav .nav-list-item {
+  border: none !important;
+  text-decoration: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.side-bar .nav-list-item,
+.side-bar ul.nav-list li,
+#site-nav .nav-list-item,
+#site-nav ul.nav-list li,
+.side-bar li.nav-list-item,
+#site-nav li.nav-list-item {
+  list-style: none !important;
+  list-style-type: none !important;
+  position: relative !important;
+}
+
+/* Remove ::before and ::marker pseudo-elements that might create bullets */
+.side-bar .nav-list::before,
+.side-bar .nav-list-item::before,
+.side-bar li.nav-list-item::before,
+.side-bar ul > li.nav-list-item::before,
+.side-bar #site-nav .nav-list-item::before,
+.side-bar #site-nav li.nav-list-item::before,
+.side-bar #site-nav ul > li.nav-list-item::before,
+.side-bar nav#site-nav .nav-list-item::before,
+.side-bar nav#site-nav li.nav-list-item::before,
+#site-nav .nav-list::before,
+#site-nav .nav-list-item::before,
+#site-nav li.nav-list-item::before,
+#site-nav ul > li.nav-list-item::before,
+nav#site-nav .nav-list-item::before,
+nav#site-nav li.nav-list-item::before {
+  content: "" !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+}
+
+.side-bar .nav-list-item::marker,
+.side-bar li.nav-list-item::marker,
+.side-bar #site-nav .nav-list-item::marker,
+#site-nav .nav-list-item::marker,
+#site-nav li.nav-list-item::marker,
+nav#site-nav .nav-list-item::marker,
+nav#site-nav li.nav-list-item::marker {
+  content: "" !important;
+  display: none !important;
+  font-size: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Make child nav lists visible when parent is active */
+.nav-list .nav-list-item.active > .nav-list {
+  display: block !important;
+}
+
+/* Active parent items */
+#site-nav .nav-list-item.active > .nav-list-link {
+  font-weight: 600;
+}
+
+/* Note: Hover and selected styles are now in light.scss using configurable variables:
+   $nav-link-hover-bg, $nav-link-hover-color, $nav-link-selected-bg, $nav-link-selected-color */
+</style>
+
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/fhir-menu.js"> </script>
+
+{% include menu.xml %}

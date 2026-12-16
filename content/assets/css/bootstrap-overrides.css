@@ -1,0 +1,45 @@
+/* Changes to base2's bootstrap-fhir.css, which loads just before this file and
+   only for the screen (see head_custom.html). */
+
+@media screen {
+  body,
+  pre {
+    color: #333333;
+  }
+  a,
+  .btn-link {
+    color: #2563a6;
+  }
+  .nav-list {
+    margin-bottom: 0;
+  }
+  .nav-list > li > a {
+    color: #ffffff;
+  }
+  .nav-list > .active > a,
+  .nav-list > .active > a:hover,
+  .nav-list > .active > a:focus {
+    color: #ffeedd;
+  }
+}
+
+/* Print: the basics this template's print layout (sass/print.scss) relied on */
+@media print {
+  h1, h2, h3, h4, h5, h6 {
+    color: #000000;
+    font-weight: 500;
+    line-height: 1;
+  }
+  p {
+    margin: 0 0 10px;
+    padding-bottom: 5px;
+    orphans: 3;
+    widows: 3;
+  }
+  img {
+    vertical-align: middle;
+  }
+  label {
+    display: inline-block;
+  }
+}

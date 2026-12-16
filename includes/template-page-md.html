@@ -1,0 +1,38 @@
+{% assign localPage = page.path | split: "/" | last %}{% include fragment-pagebegin.html lang=include.lang %}
+{%- assign pageLabel = site.data.pages[localPage].label | default: "" -%}
+<!--ReleaseHeader--><p id="publish-box">Publish Box goes here</p><!--EndReleaseHeader-->
+<h2><span class="heading-number">{{ pageLabel | escape }}</span> {{site.data.pages[localPage].titlelang[include.lang] | escape_once}}</h2>
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/heading-numbers.js" data-page-label="{{ pageLabel | escape }}"> </script>
+{% assign path = page.path | split: '.html' %}
+
+{% capture toc-content %} <!-- white space is critical inside of capture -->
+<div class="markdown-toc" markdown="1">
+{:toc}
+* This will not be displayed
+</div>
+{% include {{path}}.md %}
+{% endcapture %}
+
+{% if localPage == 'index.html' %}
+{% include fragment-igTable.html lang=include.lang %}
+{% endif %}
+{% include fragment-pageTable.html lang=include.lang %}
+
+{% capture no-toc-content %} <!-- white space is critical inside of capture -->
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+{% include {{path}}.md %}
+{% endcapture %}
+
+{% assign teststring  = no-toc-content | markdownify | remove: '###### ' | remove: '##### '| remove: '#### ' | replace: "<h3", "### " | remove_first: '### ' %}
+{% assign h3headers = "### " %}
+
+{% comment %}The page is the IG's markdown, rendered straight into the page: the publisher checks the result (AUTHOR-RULES.md rule 14){% endcomment %}
+{% if teststring contains h3headers %}
+    {{ toc-content | markdownify }}
+{% else %}
+    {{ no-toc-content | markdownify }}
+{% endif %}
+
+{% include fragment-pageend.html lang=include.lang %}

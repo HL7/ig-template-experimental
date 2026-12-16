@@ -1,0 +1,12 @@
+{%- comment -%}
+  Include as: {%- include site_nav.html -%}
+  Results in: the main navigation, which is the IG's menu (menu.xml) in the
+  just-the-docs style (fhir-menu.html). Just-the-docs' own page navigation,
+  external links and collections are not used: they need a Jekyll
+  configuration, which the IG Publisher doesn't read (AUTHOR-RULES.md rule 13).
+{%- endcomment -%}
+
+<nav aria-label="Main" id="site-nav" class="site-nav">
+  {% comment %}The IG Publisher copies input/includes/menu.xml to _includes during the build{% endcomment %}
+  {% include fhir-menu.html %}
+</nav>

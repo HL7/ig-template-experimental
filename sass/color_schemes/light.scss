@@ -1,0 +1,259 @@
+// $color-scheme: wider !default;
+$body-background-color: $white !default;
+$body-heading-color: $grey-dk-300 !default;
+$body-text-color: $grey-dk-100 !default;
+// $link-color and $sidebar-color mirror --link-color (13) and --navbar-bg-color (2)
+// in assets/css/project.css; Sass needs literal colours for darken()/rgba()
+$link-color: #2563a6 !default;
+$nav-child-link-color: #fffff0 !default;
+$sidebar-color: #27415a !default;
+$base-button-color: #f7f7f7 !default;
+$btn-primary-color: $purple-100 !default;
+$code-background-color: $grey-lt-000 !default;
+$feedback-color: darken($sidebar-color, 3%) !default;
+$table-background-color: $white !default;
+$search-background-color: $white !default;
+$search-result-preview-color: $grey-dk-000 !default;
+
+@import "./vendor/OneLightJekyll/syntax";
+
+// Menu styles - using CSS variables from project.css
+// Configure these in :root { } in project.css:
+//   --navbar-bg-color (2), --btn-text-color (8), --btn-hover-color (6), --btn-active-color (7)
+//   --btn-gradient-start-color (9), --btn-gradient-end-color (10)
+//   --btn-expander-color (8b), --btn-expander-bg-color (8c), --btn-expander-hover-bg-color (8d)
+
+// Base sidebar and nav link colors
+.side-bar {
+  background-color: var(--navbar-bg-color) !important;
+}
+
+.side-bar .nav-list-link,
+#site-nav .nav-list-link {
+  color: var(--btn-text-color) !important;
+  background: linear-gradient(to bottom, var(--btn-gradient-start-color), var(--btn-gradient-end-color)) !important;
+}
+
+// Hover state
+.side-bar .nav-list-link:hover,
+#site-nav .nav-list-link:hover {
+  background-color: var(--btn-hover-color) !important;
+  background: var(--btn-hover-color) !important;
+}
+
+// Selected/active state
+.side-bar .nav-list-link.active,
+#site-nav .nav-list-link.active {
+  background-color: var(--btn-active-color) !important;
+  background: var(--btn-active-color) !important;
+  font-weight: 600 !important;
+}
+
+// Expander button (arrow to expand/collapse submenus)
+.side-bar .nav-list-expander,
+#site-nav .nav-list-expander {
+  color: var(--btn-expander-color) !important;
+  // background-color: var(--btn-expander-bg-color) !important;
+}
+
+.side-bar .nav-list-expander:hover,
+#site-nav .nav-list-expander:hover {
+  background-color: var(--btn-expander-hover-bg-color) !important;
+  background-image: none !important;
+}
+
+// When the nav-list-link is hovered, also highlight its sibling expander
+// Using :has() to only trigger when the direct link is hovered, not child items
+.side-bar .nav-list-item:has(> .nav-list-link:hover) > .nav-list-expander,
+#site-nav .nav-list-item:has(> .nav-list-link:hover) > .nav-list-expander,
+.side-bar .nav-list-expander:hover,
+#site-nav .nav-list-expander:hover {
+  background-color: var(--btn-hover-color) !important;
+  background-image: none !important;
+}
+
+// When parent nav-list-item has active link, also highlight the expander
+.side-bar .nav-list-item:has(> .nav-list-link.active) > .nav-list-expander,
+#site-nav .nav-list-item:has(> .nav-list-link.active) > .nav-list-expander {
+  background-color: var(--btn-active-color) !important;
+  background-image: none !important;
+}
+
+// Home/logo hover state
+.site-title:hover,
+.site-header a:hover {
+  background-color: var(--site-title-hover-bg) !important;
+  background-image: none !important;
+}
+
+
+// Content width - also set via CSS variable --content-width in project.css
+$content-width: 70rem;
+$search-results-width: $content-width - $nav-width !default;
+
+// Apply content width from CSS variable
+.main {
+  max-width: var(--content-width) !important;
+}
+
+// TOC box styling; placement is in _sass/custom/custom.scss
+// Configure in project.css: --toc-box-bg-color, --toc-box-border, --toc-box-border-left, --toc-box-title-color, --toc-width
+div.markdown-toc {
+  padding: 12px 16px !important;
+
+  // TOC box styling from CSS variables
+  background-color: var(--toc-box-bg-color) !important;
+  border: var(--toc-box-border) !important;
+  border-left: var(--toc-box-border-left) !important;
+
+  // TOC title styling ("On this page")
+  p:first-child,
+  strong:first-child {
+    color: var(--toc-box-title-color) !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+// Sidebar width - uses CSS variable --nav-width from project.css
+.side-bar {
+    z-index: 0;
+    display: flex;
+    flex-wrap: wrap;
+    background-color: $sidebar-color;
+
+    @include mq(md) {
+      flex-flow: column nowrap;
+      position: fixed;
+      width: var(--nav-width) !important;
+      height: 100%;
+      border-right: 0px !important;
+      align-items: flex-end;
+    }
+
+    @include mq(lg) {
+      width: var(--nav-width) !important;
+      min-width: var(--nav-width) !important;
+    }
+
+  }
+  
+  
+.site-header {
+border-bottom: 0px !important;
+}
+
+
+
+.site-title {
+  
+  line-height: 24px !important;
+  font-size: 18px !important;    
+  padding-right: 5px! important;
+  padding-left: 15px! important;
+  margin:5px;
+
+}
+
+.site-logo {
+  
+  padding-right: 25px! important;
+  margin:5px;
+
+}
+
+
+// Fixed width only while the sidebar is pinned; collapsed, the header spans the top bar
+.site-nav, .site-header, .site-footer {
+  @include mq(md) {
+    width: var(--nav-width) !important;
+  }
+}
+
+// Collapsed: menu button at the outer edge (left, or right in RTL)
+#menu-button {
+  order: -1;
+
+  @include mq(md) {
+    order: 0;
+  }
+}
+
+div.site-header a.site-title.lh-tight {
+font-size: 16px !important;
+line-height: 20px !important;
+}
+
+.site-header .site-logo {
+  margin-right: 15px; /* Adjust this value as needed */
+}
+
+
+.site-logo {
+width: 20% !important;
+}
+
+// Remove dots/bullets from FHIR IG Publisher tabs and nav elements in main content
+.main ul.nav-tabs,
+.main .nav-tabs,
+.main ul.nav,
+.main-content ul.nav-tabs,
+.main-content .nav-tabs,
+.main-content ul.nav,
+#tabs > ul,
+div#tabs > ul {
+  list-style: none !important;
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+.main ul.nav-tabs > li,
+.main .nav-tabs > li,
+.main ul.nav > li,
+.main-content ul.nav-tabs > li,
+.main-content .nav-tabs > li,
+.main-content ul.nav > li,
+#tabs > ul > li,
+div#tabs > ul > li {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+.main ul.nav-tabs > li::before,
+.main .nav-tabs > li::before,
+.main ul.nav > li::before,
+.main-content ul.nav-tabs > li::before,
+.main-content .nav-tabs > li::before,
+.main-content ul.nav > li::before,
+.main ul.nav-tabs > li::marker,
+.main .nav-tabs > li::marker,
+.main ul.nav > li::marker,
+.main-content ul.nav-tabs > li::marker,
+.main-content .nav-tabs > li::marker,
+.main-content ul.nav > li::marker,
+#tabs > ul > li::before,
+#tabs > ul > li::marker,
+div#tabs > ul > li::before,
+div#tabs > ul > li::marker,
+.ui-tabs .ui-tabs-nav li::before,
+.ui-tabs .ui-tabs-nav li::marker {
+  content: "" !important;
+  content: none !important;
+  display: none !important;
+}
+
+// Also target jQuery UI tabs navigation list
+.ui-tabs .ui-tabs-nav {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+.ui-tabs .ui-tabs-nav li {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+

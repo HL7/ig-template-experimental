@@ -1,0 +1,44 @@
+# Temporary folders #
+#####################
+temp
+template
+output
+input-cache
+fsh-generated
+
+# Don't commit this because it's so large #
+###########################################
+publisher.jar
+
+# Windows generated files #
+###########################
+Thumbs.db
+nul
+
+# OS generated files #
+######################
+.DS_Store
+.DS_Store?
+
+# backup files #
+################
+*.bak
+output_new
+output_old
+
+# IG Publisher caches and generated files #
+############################################
+.index.json
+.index.db
+Requirements-fromNarrative.json
+
+# Kept locally, not part of the template #
+###########################################
+ml-template/
+PLAN-base2.md
+rename_unused_files.js
+
+# Personal editor settings #
+############################
+.claude/
+.vscode/

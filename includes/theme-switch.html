@@ -1,0 +1,10 @@
+{%- comment -%}
+  Colour theme: "light", "dark" or "auto" (follow the system setting).
+  The reader's choice (switch at the bottom of the menu, nav_footer_custom.html)
+  is kept in localStorage; otherwise theme_default from theme-config.html.
+  Loaded in <head>, right after the stylesheets, so the page is painted in the
+  right theme; the logic is in assets/js/theme-switch.js (no inline scripts:
+  AUTHOR-RULES.md rule 15), which reads the default from data-theme-default.
+{%- endcomment -%}
+{%- include theme-config.html -%}
+<script type="text/javascript" src="{{site.data.info.assets | escape}}assets/js/theme-switch.js" data-theme-default="{{ theme_default | default: 'auto' | escape }}"> </script>

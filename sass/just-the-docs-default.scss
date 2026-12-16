@@ -1,0 +1,14 @@
+// The light theme: compiled to content/assets/css/just-the-docs-default.css by _buildCss.bat / _buildCss.sh.
+// Same order as just-the-docs' own stylesheet: variables, the template's setup, the colour scheme,
+// the modules, then the template's custom rules.
+@import "./support/support";
+@import "./custom/setup";
+@import "./color_schemes/light";
+@import "./modules";
+
+// From just-the-docs' callouts stylesheet (the callouts themselves need a Jekyll configuration, which isn't read)
+div.opaque {
+  background-color: $body-background-color;
+}
+
+@import "./custom/custom";

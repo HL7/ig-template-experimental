@@ -1,0 +1,10 @@
+{%- comment -%}
+  Include as: {%- include favicon.html -%}
+  Results in: favicon links to the FHIR icons in assets/ico (inherited from fhir2.base.template).
+  To use another icon, override this include from the IG's input/includes.
+{%- endcomment -%}
+<link rel="fhir-logo" sizes="144x144" href="{{site.data.info.assets | escape}}assets/ico/icon-fhir-144.png"/>
+<link rel="fhir-logo" sizes="114x114" href="{{site.data.info.assets | escape}}assets/ico/icon-fhir-114.png"/>
+<link rel="fhir-logo" sizes="72x72" href="{{site.data.info.assets | escape}}assets/ico/icon-fhir-72.png"/>
+<link rel="fhir-logo" href="{{site.data.info.assets | escape}}assets/ico/icon-fhir-57.png"/>
+<link rel="shortcut icon" href="{{site.data.info.assets | escape}}assets/ico/favicon.png"/>
